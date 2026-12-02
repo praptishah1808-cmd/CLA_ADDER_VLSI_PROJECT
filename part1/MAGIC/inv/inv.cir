@@ -1,0 +1,23 @@
+* Post-Layout Inverter Simulation
+.include TSMC_180nm.txt
+.option scale=90n
+
+* --- Magic Extraction Code Start ---
+M1000 out in gnd Gnd CMOSN w=10 l=2 ad=50p pd=30u as=50p ps=30u
+M1001 out in vdd w_n9_n5# CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=50u
+* --- Magic Extraction Code End ---
+
+* Supply Voltage (1.8V)
+Vdd vdd 0 1.8V
+
+* Input Voltage Source
+Vin in 0 PULSE(0 1.8 0 100p 100p 10n 20n)
+
+* Simulation Commands
+.tran 0.1n 50n
+.control
+run
+set curplottitle= prapti-shah-2025112010-p1-inv-post-layout
+plot v(in) v(out)+2
+.endc
+.end

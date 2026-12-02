@@ -1,0 +1,23 @@
+* TSPC D-Flip-Flop Testbench
+.include "TSMC_180nm.txt"
+.include "tspc-dff.cir"
+
+.param LAMBDA = 0.09u
+Vdd vdd gnd 1.8V
+
+* Clock signal: 10ns period (100 MHz)
+Vclk clk gnd PULSE(0 1.8 0 0.1n 0.1n 5n 10n)
+
+* Data signal: 24ns period to ensure data changes asynchronously to the clock
+Vd d gnd PULSE(0 1.8 0 0.1n 0.1n 12n 24n)
+
+X1 d q clk vdd gnd ffposedge
+
+.tran 0.1n 50n
+
+.control
+run
+meas tran tcq trig v(clk) val=0.9 rise=1 TD=29n targ v(q) val=0.9 rise=1 
+set curplottitle= prapti_shah_2025112010-p1_q4
+plot v(clk) v(d)+2 v(q)+4
+.endc

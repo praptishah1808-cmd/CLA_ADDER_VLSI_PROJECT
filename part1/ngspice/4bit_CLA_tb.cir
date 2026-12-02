@@ -1,0 +1,164 @@
+* 4-Bit Carry Look-Ahead Adder (CLA) - Pre-Layout Integration & Delay Test
+
+.include "TSMC_180nm.txt"
+.include "NOT.cir"
+.include "and2.cir"
+.include "and3.cir"
+.include "and4.cir"
+.include "and5.cir"
+.include "or2.cir"
+.include "or3.cir"
+.include "or4.cir"
+.include "or5.cir"
+.include "xor.cir"
+.include "TSPC-DFF.cir"
+
+.param LAMBDA = 0.09u
+Vdd vdd gnd 1.8V
+
+* 2. Dynamic Test Vectors using PWL (Piece-Wise Linear) sources
+* Format: PWL(T1 V1  T2 V2  T3 V3 ...)
+
+* IN GENERAL 
+* A = 0010 (2) -> 1001 (9) -> 1111 (15)
+V_a0 a0 gnd PWL(0 0V  29.9n 0V  30n 1.8V  59.9n 1.8V  60n 1.8V)
+V_a1 a1 gnd PWL(0 1.8V  29.9n 1.8V  30n 0V  59.9n 0V  60n 1.8V)
+V_a2 a2 gnd PWL(0 0V  29.9n 0V  30n 0V  59.9n 0V  60n 1.8V)
+V_a3 a3 gnd PWL(0 0V  29.9n 0V  30n 1.8V  59.9n 1.8V  60n 1.8V)
+
+* B = 0011 (3) -> 0100 (4) -> 0001 (1)
+V_b0 b0 gnd PWL(0 1.8V  29.9n 1.8V  30n 0V  59.9n 0V  60n 1.8V)
+V_b1 b1 gnd PWL(0 1.8V  29.9n 1.8V  30n 0V  59.9n 0V  60n 0V)
+V_b2 b2 gnd PWL(0 0V  29.9n 0V  30n 1.8V  59.9n 1.8V  60n 0V)
+V_b3 b3 gnd PWL(0 0V  29.9n 0V  30n 0V  59.9n 0V  60n 0V)
+
+
+* FOR WORST CASE 
+
+* V_a0 a0 gnd 1.8V
+* V_a1 a1 gnd 1.8V
+* V_a2 a2 gnd 1.8V
+* V_a3 a3 gnd 1.8V
+* V_b0 b0 gnd 0V
+* V_b1 b1 gnd 0V
+* V_b2 b2 gnd 0V
+* V_b3 b3 gnd 0V
+
+
+* C0 remains 0 for these examples
+V_c0 c0 gnd 0V
+
+* C0 starts 0, goes to 1 (for fall)
+* V_c0 c0 gnd PWL(0 0V  4.9n 0V  5n 1.8V  30n 1.8V)
+
+* C0 starts 1, goes to 0(for rise)
+* V_c0 c0 gnd PWL(0 1.8V  4.9n 1.8V  5n 0V  30n 0V)
+
+* Clock: 10ns period
+V_clk clk gnd PULSE(0 1.8 0 0.1n 0.1n 5n 10n)
+
+Xff_a0 a0 a0_q clk vdd gnd ffposedge
+Xff_a1 a1 a1_q clk vdd gnd ffposedge
+Xff_a2 a2 a2_q clk vdd gnd ffposedge
+Xff_a3 a3 a3_q clk vdd gnd ffposedge
+
+Xff_b0 b0 b0_q clk vdd gnd ffposedge
+Xff_b1 b1 b1_q clk vdd gnd ffposedge
+Xff_b2 b2 b2_q clk vdd gnd ffposedge
+Xff_b3 b3 b3_q clk vdd gnd ffposedge
+
+Xff_c0 c0 c0_q clk vdd gnd ffposedge
+
+* ----------------------------------------------------------------------
+* STAGE 2: COMBINATIONAL CLA LOGIC
+* ----------------------------------------------------------------------
+* Propagate (P_i = A_i XOR B_i) and Generate (G_i = A_i AND B_i)
+Xxor_p0 a0_q b0_q p0 vdd gnd xor
+Xxor_p1 a1_q b1_q p1 vdd gnd xor
+Xxor_p2 a2_q b2_q p2 vdd gnd xor
+Xxor_p3 a3_q b3_q p3 vdd gnd xor
+
+Xand_g0 a0_q b0_q g0 vdd gnd and2
+Xand_g1 a1_q b1_q g1 vdd gnd and2
+Xand_g2 a2_q b2_q g2 vdd gnd and2
+Xand_g3 a3_q b3_q g3 vdd gnd and2
+
+* Carry Look-Ahead Logic
+* C1 = G0 + (P0.C0)
+Xand_p0c0 p0 c0_q p0c0 vdd gnd and2
+Xor_c1 g0 p0c0 c1 vdd gnd or2
+
+* C2 = G1 + (P1.G0) + (P1.P0.C0)
+Xand_p1g0 p1 g0 p1g0 vdd gnd and2
+Xand_p1p0c0 p1 p0 c0_q p1p0c0 vdd gnd and3
+Xor_c2 g1 p1g0 p1p0c0 c2 vdd gnd or3
+
+* C3 = G2 + (P2.G1) + (P2.P1.G0) + (P2.P1.P0.C0)
+Xand_p2g1 p2 g1 p2g1 vdd gnd and2
+Xand_p2p1g0 p2 p1 g0 p2p1g0 vdd gnd and3
+Xand_p2p1p0c0 p2 p1 p0 c0_q p2p1p0c0 vdd gnd and4
+Xor_c3 g2 p2g1 p2p1g0 p2p1p0c0 c3 vdd gnd or4
+
+* C4 = G3 + (P3.G2) + (P3.P2.G1) + (P3.P2.P1.G0) + (P3.P2.P1.P0.C0)
+Xand_p3g2 p3 g2 p3g2 vdd gnd and2
+Xand_p3p2g1 p3 p2 g1 p3p2g1 vdd gnd and3
+Xand_p3p2p1g0 p3 p2 p1 g0 p3p2p1g0 vdd gnd and4
+Xand_p3p2p1p0c0 p3 p2 p1 p0 c0_q p3p2p1p0c0 vdd gnd and5
+Xor_c4 g3 p3g2 p3p2g1 p3p2p1g0 p3p2p1p0c0 c4_comb vdd gnd or5
+
+* Sum Logic (S_i = P_i XOR C_i)
+Xxor_s0 p0 c0_q s0_comb vdd gnd xor
+Xxor_s1 p1 c1 s1_comb vdd gnd xor
+Xxor_s2 p2 c2 s2_comb vdd gnd xor
+Xxor_s3 p3 c3 s3_comb vdd gnd xor
+
+* ----------------------------------------------------------------------
+* STAGE 3: OUTPUT REGISTERS (TSPC D-Flip-Flops)
+* ----------------------------------------------------------------------
+Xff_s0 s0_comb s0_out clk vdd gnd ffposedge
+Xff_s1 s1_comb s1_out clk vdd gnd ffposedge
+Xff_s2 s2_comb s2_out clk vdd gnd ffposedge
+Xff_s3 s3_comb s3_out clk vdd gnd ffposedge
+Xff_c4 c4_comb c4_out clk vdd gnd ffposedge
+
+* ----------------------------------------------------------------------
+* ANALYSIS AND MEASUREMENT
+* ----------------------------------------------------------------------
+.tran 0.1n 90n
+
+
+* IN GENERAL 
+.control
+run
+set curplottitle= Prapti_Shah-2025112010-Q6-Inputs
+
+* Window 1: Clock and all A & B input bits
+plot v(clk) v(a0)+2 v(a1)+4 v(a2)+6 v(a3)+8 v(b0)+10 v(b1)+12 v(b2)+14 v(b3)+16
+
+set curplottitle= Prapti_Shah-Q6-Outputs
+
+* Window 2: Clock and final registered Sum & Cout bits
+plot v(clk) v(s0_out)+2 v(s1_out)+4 v(s2_out)+6 v(s3_out)+8 v(c4_out)+10
+.endc
+.end
+
+
+
+* FOR RISE TIME 
+* .control
+* run
+* * Measure from C0_q falling to S3_comb rising
+* meas tran t_rise trig v(c0_q) val=0.9 fall=1 targ v(s3_comb) val=0.9 rise=1
+* set curplottitle= Prapti_Shah_2025112010-Q6-Rise
+* plot v(clk) v(c0_q)+2 v(s3_comb)+4 v(s3_out)+6
+* .endc
+
+
+* FOR FALL TIME 
+* .control
+* run
+* * Measure from C0_q rising to S3_comb falling, ignoring the first 9ns of startup transients
+* meas tran t_fall trig v(c0_q) val=0.9 rise=1 TD=9n targ v(s3_comb) val=0.9 fall=1 TD=9n
+* set curplottitle= Prapti_Shah_2025112010-Q6-Fall
+* plot v(clk) v(c0_q)+2 v(s3_comb)+4 v(s3_out)+6
+* .endc

@@ -1,0 +1,23 @@
+* 2-Input OR Gate Testbench
+.include "TSMC_180nm.txt"
+.include "or2.cir"
+
+.param LAMBDA = 0.09u
+Vdd vdd gnd 1.8V
+
+VinA a gnd PULSE(0 1.8 0 0.1n 0.1n 5n 10n)
+VinB b gnd PULSE(0 1.8 0 0.1n 0.1n 10n 20n)
+
+X1 a b out vdd gnd or2
+
+.tran 0.1n 30n
+
+.control
+run
+set curplottitle=Prapti_Shah_2025112010-p1_q3_or2
+set hcopydevtype=svg
+set color0=white
+set color1=black
+plot v(a) v(b)+2 v(out)+4
+.endc
+.end

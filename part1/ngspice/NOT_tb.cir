@@ -1,0 +1,25 @@
+* NOT Gate Testbench
+.include "TSMC_180nm.txt"
+.include "NOT.cir"
+
+.param LAMBDA = 0.09u
+
+Vdd vdd gnd 1.8V
+
+Vin in gnd PULSE(0 1.8 0 0.1n 0.1n 5n 10n)
+
+* Syntax: X<name> <out> <in> <vdd_node> <gnd_node> <subckt_name>
+X1 out in vdd gnd inv
+
+.tran 0.1n 20n
+
+.control
+run
+set curplottitle=Prapti_Shah_2025112010-p1_q3_NOT
+set hcopydevtype=svg
+set color0=white
+set color1=black
+plot v(in) v(out)+2
+.endc
+
+.end

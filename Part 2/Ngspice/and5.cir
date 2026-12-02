@@ -1,0 +1,64 @@
+.subckt and5 a b c d e out vdd gnd
+.param width_P = {20*LAMBDA}
+.param width_N = {10*LAMBDA}
+
+* 5input NAND gate Wn = 5*width_N Wp = width_P *
+M1 nout a vdd vdd CMOSP W={width_P} L={2*LAMBDA}
++ AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P}
++ AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+
+M2 nout b vdd vdd CMOSP W={width_P} L={2*LAMBDA}
++ AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P}
++ AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+
+M3 nout c vdd vdd CMOSP W={width_P} L={2*LAMBDA}
++ AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P}
++ AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+
+M4 nout d vdd vdd CMOSP W={width_P} L={2*LAMBDA}
++ AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P}
++ AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+
+M5 nout e vdd vdd CMOSP W={width_P} L={2*LAMBDA}
++ AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P}
++ AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+
+M6 nout a w gnd CMOSN W={5*width_N} L={2*LAMBDA}
++ AS={5*5*width_N*LAMBDA}
++ PS={10*LAMBDA+2*5*width_N}
++ AD={5*5*width_N*LAMBDA}
++ PD={10*LAMBDA+2*5*width_N}
+
+M7 w b x gnd CMOSN W={5*width_N} L={2*LAMBDA}
++ AS={5*5*width_N*LAMBDA}
++ PS={10*LAMBDA+2*5*width_N}
++ AD={5*5*width_N*LAMBDA}
++ PD={10*LAMBDA+2*5*width_N}
+
+M8 x c y gnd CMOSN W={5*width_N} L={2*LAMBDA}
++ AS={5*5*width_N*LAMBDA}
++ PS={10*LAMBDA+2*5*width_N}
++ AD={5*5*width_N*LAMBDA}
++ PD={10*LAMBDA+2*5*width_N}
+
+M9 y d z gnd CMOSN W={5*width_N} L={2*LAMBDA}
++ AS={5*5*width_N*LAMBDA}
++ PS={10*LAMBDA+2*5*width_N}
++ AD={5*5*width_N*LAMBDA}
++ PD={10*LAMBDA+2*5*width_N}
+
+M10 z e gnd gnd CMOSN W={5*width_N} L={2*LAMBDA}
++ AS={5*5*width_N*LAMBDA}
++ PS={10*LAMBDA+2*5*width_N}
++ AD={5*5*width_N*LAMBDA}
++ PD={10*LAMBDA+2*5*width_N}
+
+*not gate*
+M11 out nout vdd vdd CMOSP W={width_P} L={2*LAMBDA}
++ AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P}
++ AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+
+M12 out nout gnd gnd CMOSN W={width_N} L={2*LAMBDA}
++ AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N}
++ AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+.ends and5

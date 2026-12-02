@@ -1,0 +1,20 @@
+* Carry-Gating Cell: CIN1 = COUT0 AND (NOT SIMD_MODE)
+* Technology: 180nm (lambda = 0.09u, L = 0.18u)
+
+.subckt inv_std in out vdd gnd
+Mp out in vdd vdd CMOSP W=1.8u L=0.18u
+Mn out in gnd gnd CMOSN W=0.9u L=0.18u
+.ends inv_std
+
+.subckt nand2 a b out vdd gnd
+Mp1 out a vdd vdd CMOSP W=1.8u L=0.18u
+Mp2 out b vdd vdd CMOSP W=1.8u L=0.18u
+Mn1 out a n1  gnd CMOSN W=1.8u L=0.18u
+Mn2 n1  b gnd gnd CMOSN W=1.8u L=0.18u
+.ends nand2
+
+.subckt carry_gate cout0 simd_mode cin1 vdd gnd
+Xinv1  simd_mode mode_bar vdd gnd inv_std
+Xnand1 cout0 mode_bar n_and vdd gnd nand2
+Xinv2  n_and cin1 vdd gnd inv_std
+.ends carry_gate

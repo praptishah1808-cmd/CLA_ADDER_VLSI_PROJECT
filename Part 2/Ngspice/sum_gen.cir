@@ -1,0 +1,12 @@
+* sum_gen: pre-layout netlist (same gates/sizing as subckts.cir)
+* ports: p0 p1 p2 p3 c0 c1 c2 c3 s0 s1 s2 s3 vdd gnd
+.subckt sum_gen p0 p1 p2 p3 c0 c1 c2 c3 s0 s1 s2 s3 vdd gnd
+* s0 = p0 xor c0
+xs0  p0 c0 s0 vdd gnd xor
+* s1 = p1 xor c1
+xs1  p1 c1 s1 vdd gnd xor
+* s2 = p2 xor c2
+xs2  p2 c2 s2 vdd gnd xor
+* s3 = p3 xor c3
+xs3  p3 c3 s3 vdd gnd xor
+.ends sum_gen

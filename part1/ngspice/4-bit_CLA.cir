@@ -1,0 +1,55 @@
+* ------------------------------------------------------------------
+* Top-Level Module: 4-bit Pipelined Carry Look-Ahead Adder (CLA)
+* Total Transistors: 390
+* Process: TSMC 180nm
+* ------------------------------------------------------------------
+
+* Make sure all sub-blocks are included if simulating directly
+.include "TSPC-DFF.cir"
+.include "pg_gen.cir"
+.include "carry_gen.cir"
+.include "sum_gen.cir"
+
+* Ports: A[3:0], B[3:0], C0, CLK, S_out[3:0], C4_out, VDD, GND
+.subckt cla a0 a1 a2 a3 b0 b1 b2 b3 c0 clk s0q s1q s2q s3q c4q vdd gnd
+
+* --- 1. Input Register Stage (9 D-Flip-Flops: 9 x 11 = 99 Transistors) ---
+* Latches the input vectors (A, B, C0) on the rising clock edge
+xdff_a0 a0 a0d clk vdd gnd ffposedge
+xdff_a1 a1 a1d clk vdd gnd ffposedge
+xdff_a2 a2 a2d clk vdd gnd ffposedge
+xdff_a3 a3 a3d clk vdd gnd ffposedge
+
+xdff_b0 b0 b0d clk vdd gnd ffposedge
+xdff_b1 b1 b1d clk vdd gnd ffposedge
+xdff_b2 b2 b2d clk vdd gnd ffposedge
+xdff_b3 b3 b3d clk vdd gnd ffposedge
+
+xdff_c0 c0 c0d clk vdd gnd ffposedge
+
+
+* --- 2. Propagate-Generate (PG) Block (4 x 18 = 72 Transistors) ---
+* Calculates P = A xor B and G = A and B for all 4 bits
+xpg a0d a1d a2d a3d b0d b1d b2d b3d p0 p1 p2 p3 g0 g1 g2 g3 vdd gnd pg_gen
+
+
+* --- 3. Carry Look-Ahead Block (116 Transistors) ---
+* Calculates parallel carries C1, C2, C3, and C4 using P and G
+xcarry p0 p1 p2 p3 g0 g1 g2 g3 c0d c1 c2 c3 c4 vdd gnd carry_gen
+
+
+* --- 4. Sum Generation Block (4 x 12 = 48 Transistors) ---
+* Calculates final sums S = P xor C
+xsum p0 p1 p2 p3 c0d c1 c2 c3 s0 s1 s2 s3 vdd gnd sum_gen
+
+
+* --- 5. Output Register Stage (5 D-Flip-Flops: 5 x 11 = 55 Transistors) ---
+* Latches the computed Sum and C4 on the next rising clock edge
+xdff_s0 s0 s0q clk vdd gnd ffposedge
+xdff_s1 s1 s1q clk vdd gnd ffposedge
+xdff_s2 s2 s2q clk vdd gnd ffposedge
+xdff_s3 s3 s3q clk vdd gnd ffposedge
+
+xdff_c4 c4 c4q clk vdd gnd ffposedge
+
+.ends cla

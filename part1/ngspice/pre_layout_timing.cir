@@ -1,0 +1,459 @@
+*Post timing analysis
+.include TSMC_180nm.txt
+.include "NOT.cir"
+.include "and2.cir"
+.include "and3.cir"
+.include "and4.cir"
+.include "and5.cir"
+.include "or2.cir"
+.include "or3.cir"
+.include "or4.cir"
+.include "or5.cir"
+.include "xor.cir"
+.include "TSPC-DFF.cir"
+.include pg_gen.cir
+.include carry_gen.cir
+.include sum_gen.cir
+
+.param VDDV=1.8 SUPPLY=1.8 TR=50p
+.param T=10n            
+.param VCF=1.8         
+.param tsr=1.5n tsf=1.5n thr=1.5n thf=1.5n   $ setup / hold offsets
+.global gnd vdd
+.param LAMBDA = 0.09u
+Vdd vdd gnd 'SUPPLY'
+
+
+vclkf clkf gnd pulse(0 {VCF} {2n-TR/2} {TR} {TR} {2n-TR} 4n)
+vd_sr d_sr gnd pwl(0 0 {6n-tsr-TR/2} 0 {6n-tsr+TR/2} {VDDV} 12n {VDDV})
+vd_sf d_sf gnd pwl(0 {VDDV} {6n-tsf-TR/2} {VDDV} {6n-tsf+TR/2} 0 12n 0)
+vd_hr d_hr gnd pwl(0 0 3.475n 0 3.525n {VDDV} {6n+thr-TR/2} {VDDV} {6n+thr+TR/2} 0 12n 0)
+vd_hf d_hf gnd pwl(0 {VDDV} 3.475n {VDDV} 3.525n 0 {6n+thf-TR/2} 0 {6n+thf+TR/2} {VDDV} 12n {VDDV})
+xff_sr d_sr q_sr clkf vdd gnd ffposedge
+xld_sr qb_sr q_sr vdd gnd inv
+xff_sf d_sf q_sf clkf vdd gnd ffposedge
+xld_sf qb_sf q_sf vdd gnd inv
+xff_hr d_hr q_hr clkf vdd gnd ffposedge
+xld_hr qb_hr q_hr vdd gnd inv
+xff_hf d_hf q_hf clkf vdd gnd ffposedge
+xld_hf qb_hf q_hf vdd gnd inv
+
+
+vclk clk gnd pulse(0 {VDDV} {T-TR/2} {TR} {TR} {T/2-TR} {T})
+va0d a0d gnd pwl(0 {1*VDDV} {4.5*T-TR/2} {1*VDDV} {4.5*T+TR/2} {0*VDDV} {5.5*T-TR/2} {0*VDDV} {5.5*T+TR/2} {1*VDDV} {6.5*T-TR/2} {1*VDDV} {6.5*T+TR/2} {0*VDDV} {7.5*T-TR/2} {0*VDDV} {7.5*T+TR/2} {1*VDDV} {9.5*T-TR/2} {1*VDDV} {9.5*T+TR/2} {0*VDDV} {11.5*T-TR/2} {0*VDDV} {11.5*T+TR/2} {1*VDDV} {13.5*T-TR/2} {1*VDDV} {13.5*T+TR/2} {0*VDDV} {14.5*T-TR/2} {0*VDDV} {14.5*T+TR/2} {1*VDDV} {20*T} {1*VDDV})
+vb0d b0d gnd pwl(0 {0*VDDV} {5.5*T-TR/2} {0*VDDV} {5.5*T+TR/2} {1*VDDV} {7.5*T-TR/2} {1*VDDV} {7.5*T+TR/2} {0*VDDV} {8.5*T-TR/2} {0*VDDV} {8.5*T+TR/2} {1*VDDV} {10.5*T-TR/2} {1*VDDV} {10.5*T+TR/2} {0*VDDV} {12.5*T-TR/2} {0*VDDV} {12.5*T+TR/2} {1*VDDV} {14.5*T-TR/2} {1*VDDV} {14.5*T+TR/2} {0*VDDV} {20*T} {0*VDDV})
+va1d a1d gnd pwl(0 {1*VDDV} {4.5*T-TR/2} {1*VDDV} {4.5*T+TR/2} {0*VDDV} {5.5*T-TR/2} {0*VDDV} {5.5*T+TR/2} {1*VDDV} {7.5*T-TR/2} {1*VDDV} {7.5*T+TR/2} {0*VDDV} {8.5*T-TR/2} {0*VDDV} {8.5*T+TR/2} {1*VDDV} {9.5*T-TR/2} {1*VDDV} {9.5*T+TR/2} {0*VDDV} {10.5*T-TR/2} {0*VDDV} {10.5*T+TR/2} {1*VDDV} {11.5*T-TR/2} {1*VDDV} {11.5*T+TR/2} {0*VDDV} {12.5*T-TR/2} {0*VDDV} {12.5*T+TR/2} {1*VDDV} {13.5*T-TR/2} {1*VDDV} {13.5*T+TR/2} {0*VDDV} {14.5*T-TR/2} {0*VDDV} {14.5*T+TR/2} {1*VDDV} {20*T} {1*VDDV})
+vb1d b1d gnd pwl(0 {0*VDDV} {5.5*T-TR/2} {0*VDDV} {5.5*T+TR/2} {1*VDDV} {6.5*T-TR/2} {1*VDDV} {6.5*T+TR/2} {0*VDDV} {7.5*T-TR/2} {0*VDDV} {7.5*T+TR/2} {1*VDDV} {8.5*T-TR/2} {1*VDDV} {8.5*T+TR/2} {0*VDDV} {9.5*T-TR/2} {0*VDDV} {9.5*T+TR/2} {1*VDDV} {12.5*T-TR/2} {1*VDDV} {12.5*T+TR/2} {0*VDDV} {13.5*T-TR/2} {0*VDDV} {13.5*T+TR/2} {1*VDDV} {14.5*T-TR/2} {1*VDDV} {14.5*T+TR/2} {0*VDDV} {20*T} {0*VDDV})
+va2d a2d gnd pwl(0 {1*VDDV} {4.5*T-TR/2} {1*VDDV} {4.5*T+TR/2} {0*VDDV} {5.5*T-TR/2} {0*VDDV} {5.5*T+TR/2} {1*VDDV} {6.5*T-TR/2} {1*VDDV} {6.5*T+TR/2} {0*VDDV} {7.5*T-TR/2} {0*VDDV} {7.5*T+TR/2} {1*VDDV} {11.5*T-TR/2} {1*VDDV} {11.5*T+TR/2} {0*VDDV} {12.5*T-TR/2} {0*VDDV} {12.5*T+TR/2} {1*VDDV} {13.5*T-TR/2} {1*VDDV} {13.5*T+TR/2} {0*VDDV} {15.5*T-TR/2} {0*VDDV} {15.5*T+TR/2} {1*VDDV} {20*T} {1*VDDV})
+vb2d b2d gnd pwl(0 {0*VDDV} {5.5*T-TR/2} {0*VDDV} {5.5*T+TR/2} {1*VDDV} {7.5*T-TR/2} {1*VDDV} {7.5*T+TR/2} {0*VDDV} {10.5*T-TR/2} {0*VDDV} {10.5*T+TR/2} {1*VDDV} {12.5*T-TR/2} {1*VDDV} {12.5*T+TR/2} {0*VDDV} {13.5*T-TR/2} {0*VDDV} {13.5*T+TR/2} {1*VDDV} {15.5*T-TR/2} {1*VDDV} {15.5*T+TR/2} {0*VDDV} {20*T} {0*VDDV})
+va3d a3d gnd pwl(0 {1*VDDV} {4.5*T-TR/2} {1*VDDV} {4.5*T+TR/2} {0*VDDV} {5.5*T-TR/2} {0*VDDV} {5.5*T+TR/2} {1*VDDV} {7.5*T-TR/2} {1*VDDV} {7.5*T+TR/2} {0*VDDV} {9.5*T-TR/2} {0*VDDV} {9.5*T+TR/2} {1*VDDV} {10.5*T-TR/2} {1*VDDV} {10.5*T+TR/2} {0*VDDV} {11.5*T-TR/2} {0*VDDV} {11.5*T+TR/2} {1*VDDV} {13.5*T-TR/2} {1*VDDV} {13.5*T+TR/2} {0*VDDV} {15.5*T-TR/2} {0*VDDV} {15.5*T+TR/2} {1*VDDV} {20*T} {1*VDDV})
+vb3d b3d gnd pwl(0 {0*VDDV} {5.5*T-TR/2} {0*VDDV} {5.5*T+TR/2} {1*VDDV} {6.5*T-TR/2} {1*VDDV} {6.5*T+TR/2} {0*VDDV} {7.5*T-TR/2} {0*VDDV} {7.5*T+TR/2} {1*VDDV} {9.5*T-TR/2} {1*VDDV} {9.5*T+TR/2} {0*VDDV} {11.5*T-TR/2} {0*VDDV} {11.5*T+TR/2} {1*VDDV} {12.5*T-TR/2} {1*VDDV} {12.5*T+TR/2} {0*VDDV} {13.5*T-TR/2} {0*VDDV} {13.5*T+TR/2} {1*VDDV} {15.5*T-TR/2} {1*VDDV} {15.5*T+TR/2} {0*VDDV} {20*T} {0*VDDV})
+vc0d c0d gnd pwl(0 {0*VDDV} {1.5*T-TR/2} {0*VDDV} {1.5*T+TR/2} {1*VDDV} {2.5*T-TR/2} {1*VDDV} {2.5*T+TR/2} {0*VDDV} {3.5*T-TR/2} {0*VDDV} {3.5*T+TR/2} {1*VDDV} {4.5*T-TR/2} {1*VDDV} {4.5*T+TR/2} {0*VDDV} {5.5*T-TR/2} {0*VDDV} {5.5*T+TR/2} {1*VDDV} {6.5*T-TR/2} {1*VDDV} {6.5*T+TR/2} {0*VDDV} {7.5*T-TR/2} {0*VDDV} {7.5*T+TR/2} {1*VDDV} {8.5*T-TR/2} {1*VDDV} {8.5*T+TR/2} {0*VDDV} {9.5*T-TR/2} {0*VDDV} {9.5*T+TR/2} {1*VDDV} {10.5*T-TR/2} {1*VDDV} {10.5*T+TR/2} {0*VDDV} {11.5*T-TR/2} {0*VDDV} {11.5*T+TR/2} {1*VDDV} {12.5*T-TR/2} {1*VDDV} {12.5*T+TR/2} {0*VDDV} {13.5*T-TR/2} {0*VDDV} {13.5*T+TR/2} {1*VDDV} {14.5*T-TR/2} {1*VDDV} {14.5*T+TR/2} {0*VDDV} {15.5*T-TR/2} {0*VDDV} {15.5*T+TR/2} {1*VDDV} {20*T} {1*VDDV})
+xfa0 a0d a0 clk vdd gnd ffposedge
+xfb0 b0d b0 clk vdd gnd ffposedge
+xfa1 a1d a1 clk vdd gnd ffposedge
+xfb1 b1d b1 clk vdd gnd ffposedge
+xfa2 a2d a2 clk vdd gnd ffposedge
+xfb2 b2d b2 clk vdd gnd ffposedge
+xfa3 a3d a3 clk vdd gnd ffposedge
+xfb3 b3d b3 clk vdd gnd ffposedge
+xfc0 c0d c0 clk vdd gnd ffposedge
+xpg a0 a1 a2 a3 b0 b1 b2 b3 p0 p1 p2 p3 g0 g1 g2 g3 vdd gnd pg_gen
+xcarry p0 p1 p2 p3 g0 g1 g2 g3 c0 c1 c2 c3 c4 vdd gnd carry_gen
+xsum p0 p1 p2 p3 c0 c1 c2 c3 s0 s1 s2 s3 vdd gnd sum_gen
+xfo_s0 s0 s0q clk vdd gnd ffposedge
+xld_s0q s0q_ld s0q vdd gnd inv  $ 20L/10L inverter load
+xfo_s1 s1 s1q clk vdd gnd ffposedge
+xld_s1q s1q_ld s1q vdd gnd inv  $ 20L/10L inverter load
+xfo_s2 s2 s2q clk vdd gnd ffposedge
+xld_s2q s2q_ld s2q vdd gnd inv  $ 20L/10L inverter load
+xfo_s3 s3 s3q clk vdd gnd ffposedge
+xld_s3q s3q_ld s3q vdd gnd inv  $ 20L/10L inverter load
+xfo_c4 c4 c4q clk vdd gnd ffposedge
+xld_c4q c4q_ld c4q vdd gnd inv  $ 20L/10L inverter load
+
+.control
+set noaskquit
+
+- ---------------- PART A: flip-flop t_cq, then Trial and Error (Linear Sweep) for setup and hold
+alterparam VCF = 1.8
+alterparam T = 10n
+reset
+tran 2p 9.5n
+meas tran tcq_r TRIG v(clkf) VAL=0.9 RISE=2 TARG v(q_sr) VAL=0.9 TD=5.95n RISE=1
+meas tran tcq_f TRIG v(clkf) VAL=0.9 RISE=2 TARG v(q_sf) VAL=0.9 TD=5.95n FALL=1
+set tcq_r = "$&tcq_r"
+set tcq_f = "$&tcq_f"
+destroy all
+
+let tcq_r = $tcq_r
+let tcq_f = $tcq_f
+let lim_r = 1.1*tcq_r
+let lim_f = 1.1*tcq_f
+
+- Linear Search Initialization (starting from safe margins)
+let tsr_test = 200p
+let tsf_test = 200p
+let thr_test = 150p
+let thf_test = 150p
+let step = 5p
+
+let sr_done = 0
+let sf_done = 0
+let hr_done = 0
+let hf_done = 0
+
+let hi_sr = tsr_test
+let hi_sf = tsf_test
+let hi_hr = thr_test
+let hi_hf = thf_test
+
+let it = 0
+- Loop gradually reduces the timing margin until exactly 10% degradation is reached
+while it < 80
+  let it = it + 1
+  alterparam tsr = $&tsr_test
+  alterparam tsf = $&tsf_test
+  alterparam thr = $&thr_test
+  alterparam thf = $&thf_test
+  reset
+  tran 2p 9.5n
+
+  let c_sr = 1
+  let e_sr = 0
+  let c_sf = 1
+  let e_sf = 1.8
+  let c_hr = 1
+  let e_hr = 0
+  let c_hf = 1
+  let e_hf = 1.8
+
+  meas tran c_sr TRIG v(clkf) VAL=0.9 RISE=2 TARG v(q_sr) VAL=0.9 TD=5.95n RISE=1
+  meas tran e_sr FIND v(q_sr) AT=9n
+  meas tran c_sf TRIG v(clkf) VAL=0.9 RISE=2 TARG v(q_sf) VAL=0.9 TD=5.95n FALL=1
+  meas tran e_sf FIND v(q_sf) AT=9n
+  meas tran c_hr TRIG v(clkf) VAL=0.9 RISE=2 TARG v(q_hr) VAL=0.9 TD=5.95n RISE=1
+  meas tran e_hr FIND v(q_hr) AT=9n
+  meas tran c_hf TRIG v(clkf) VAL=0.9 RISE=2 TARG v(q_hf) VAL=0.9 TD=5.95n FALL=1
+  meas tran e_hf FIND v(q_hf) AT=9n
+
+  set c_sr = "$&c_sr"
+  set e_sr = "$&e_sr"
+  set c_sf = "$&c_sf"
+  set e_sf = "$&e_sf"
+  set c_hr = "$&c_hr"
+  set e_hr = "$&e_hr"
+  set c_hf = "$&c_hf"
+  set e_hf = "$&e_hf"
+
+  destroy all
+
+  let c_sr = $c_sr
+  let e_sr = $e_sr
+  let c_sf = $c_sf
+  let e_sf = $e_sf
+  let c_hr = $c_hr
+  let e_hr = $e_hr
+  let c_hf = $c_hf
+  let e_hf = $e_hf
+
+  if sr_done == 0
+    if (e_sr < 0.9) | (c_sr > lim_r)
+      let sr_done = 1
+    else
+      let hi_sr = tsr_test
+      let tsr_test = tsr_test - step
+    end
+  end
+
+  if sf_done == 0
+    if (e_sf > 0.9) | (c_sf > lim_f)
+      let sf_done = 1
+    else
+      let hi_sf = tsf_test
+      let tsf_test = tsf_test - step
+    end
+  end
+
+  if hr_done == 0
+    if (e_hr < 0.9) | (c_hr > lim_r)
+      let hr_done = 1
+    else
+      let hi_hr = thr_test
+      let thr_test = thr_test - step
+    end
+  end
+
+  if hf_done == 0
+    if (e_hf > 0.9) | (c_hf > lim_f)
+      let hf_done = 1
+    else
+      let hi_hf = thf_test
+      let thf_test = thf_test - step
+    end
+  end
+
+  echo "  Trial and error sweep (5ps steps) cycle $&it done"
+  if (sr_done == 1) & (sf_done == 1) & (hr_done == 1) & (hf_done == 1)
+    break
+  end
+end
+
+let tsu = hi_sr
+if hi_sf > tsu
+  let tsu = hi_sf
+end
+let thold = hi_hr
+if hi_hf > thold
+  let thold = hi_hf
+end
+let tcq = tcq_r
+if tcq_f > tcq
+  let tcq = tcq_f
+end
+
+- ---------------- PART B: Q9 worst-case delay, slow clock T = 10 ns
+alterparam VCF = 0
+alterparam T = 10n
+reset
+tran 5p 40n
+- C0 rises after the 20 ns edge (S: 1111->0000, C4: 0->1), falls after the 30 ns edge
+meas tran tphl_s0 TRIG v(c0) VAL=0.9 TD=19n RISE=1 TARG v(s0) VAL=0.9 TD=19n FALL=1
+meas tran tplh_s0 TRIG v(c0) VAL=0.9 TD=29n FALL=1 TARG v(s0) VAL=0.9 TD=29n RISE=1
+meas tran tphl_s1 TRIG v(c0) VAL=0.9 TD=19n RISE=1 TARG v(s1) VAL=0.9 TD=19n FALL=1
+meas tran tplh_s1 TRIG v(c0) VAL=0.9 TD=29n FALL=1 TARG v(s1) VAL=0.9 TD=29n RISE=1
+meas tran tphl_s2 TRIG v(c0) VAL=0.9 TD=19n RISE=1 TARG v(s2) VAL=0.9 TD=19n FALL=1
+meas tran tplh_s2 TRIG v(c0) VAL=0.9 TD=29n FALL=1 TARG v(s2) VAL=0.9 TD=29n RISE=1
+meas tran tphl_s3 TRIG v(c0) VAL=0.9 TD=19n RISE=1 TARG v(s3) VAL=0.9 TD=19n FALL=1
+meas tran tplh_s3 TRIG v(c0) VAL=0.9 TD=29n FALL=1 TARG v(s3) VAL=0.9 TD=29n RISE=1
+meas tran tplh_c4 TRIG v(c0) VAL=0.9 TD=19n RISE=1 TARG v(c4) VAL=0.9 TD=19n RISE=1
+meas tran tphl_c4 TRIG v(c0) VAL=0.9 TD=29n FALL=1 TARG v(c4) VAL=0.9 TD=29n FALL=1
+set tphl_s0 = "$&tphl_s0"
+set tplh_s0 = "$&tplh_s0"
+set tphl_s1 = "$&tphl_s1"
+set tplh_s1 = "$&tplh_s1"
+set tphl_s2 = "$&tphl_s2"
+set tplh_s2 = "$&tplh_s2"
+set tphl_s3 = "$&tphl_s3"
+set tplh_s3 = "$&tplh_s3"
+set tplh_c4 = "$&tplh_c4"
+set tphl_c4 = "$&tphl_c4"
+destroy all
+let tphl_s0 = $tphl_s0
+let tplh_s0 = $tplh_s0
+let tphl_s1 = $tphl_s1
+let tplh_s1 = $tplh_s1
+let tphl_s2 = $tphl_s2
+let tplh_s2 = $tplh_s2
+let tphl_s3 = $tphl_s3
+let tplh_s3 = $tplh_s3
+let tplh_c4 = $tplh_c4
+let tphl_c4 = $tphl_c4
+let tpd = tphl_s0
+if tplh_s0 > tpd
+  let tpd = tplh_s0
+end
+if tphl_s1 > tpd
+  let tpd = tphl_s1
+end
+if tplh_s1 > tpd
+  let tpd = tplh_s1
+end
+if tphl_s2 > tpd
+  let tpd = tphl_s2
+end
+if tplh_s2 > tpd
+  let tpd = tplh_s2
+end
+if tphl_s3 > tpd
+  let tpd = tphl_s3
+end
+if tplh_s3 > tpd
+  let tpd = tplh_s3
+end
+if tplh_c4 > tpd
+  let tpd = tplh_c4
+end
+if tphl_c4 > tpd
+  let tpd = tphl_c4
+end
+
+- ---------------- PART C: fmax = 1/(tpd,max + tsetup + thold)   (negative hold -> 0)
+let thu = thold
+if thu < 0
+  let thu = 0
+end
+let fmax = 1/(tpd + tsu + thu)
+let fcq = 1/(tcq + tpd + tsu)
+- expected outputs of the 16 vectors
+compose x_s0q values 1 0 1 0 0 1 1 0 0 0 0 0 0 0 1 0
+compose x_s1q values 1 0 1 0 0 1 1 0 0 0 0 0 0 0 1 0
+compose x_s2q values 1 0 1 0 0 1 1 0 0 0 1 0 0 0 1 0
+compose x_s3q values 1 0 1 0 0 1 1 0 0 0 1 1 0 0 1 0
+compose x_c4q values 0 1 0 1 0 1 0 1 1 1 0 1 1 1 0 1
+- run the adder at fmax: functional check + average power over 10 cycles
+let Tf = 1/fmax
+let tstop = 19*Tf
+let tstep = Tf/400
+let t1 = 3*Tf
+let t2 = 13*Tf
+set t1s = "$&t1"
+set t2s = "$&t2"
+alterparam T = $&Tf
+reset
+tran $&tstep $&tstop
+meas tran qsup INTEG i(vdd) FROM=$t1s TO=$t2s
+set qsup = "$&qsup"
+linearize s0q s1q s2q s3q c4q
+let errc = 0
+let k = 0
+while k < 16
+  let ix = floor((k + 2.9)*const.Tf/const.tstep + 0.5)
+  let vv = s0q[ix]
+  let ex = const.x_s0q[k]
+  if (vv > 0.9) <> (ex > 0.5)
+    let errc = errc + 1
+  end
+  let vv = s1q[ix]
+  let ex = const.x_s1q[k]
+  if (vv > 0.9) <> (ex > 0.5)
+    let errc = errc + 1
+  end
+  let vv = s2q[ix]
+  let ex = const.x_s2q[k]
+  if (vv > 0.9) <> (ex > 0.5)
+    let errc = errc + 1
+  end
+  let vv = s3q[ix]
+  let ex = const.x_s3q[k]
+  if (vv > 0.9) <> (ex > 0.5)
+    let errc = errc + 1
+  end
+  let vv = c4q[ix]
+  let ex = const.x_c4q[k]
+  if (vv > 0.9) <> (ex > 0.5)
+    let errc = errc + 1
+  end
+  let k = k + 1
+end
+set err_fmax = "$&errc"
+destroy all
+let qsup = $qsup
+let err_fmax = $err_fmax
+let pavg = -1.8*qsup/(10*Tf)
+let pdp = pavg*tpd
+echo "  run at fmax done"
+
+- ---------------- PART D: highest clock frequency that still works (bisection)
+let flo = 0.2e9
+let fhi = 4e9
+let it = 0
+while it < 9
+  let it = it + 1
+  let fm = sqrt(flo*fhi)
+  let Tf = 1/fm
+  let tstop = 19*Tf
+  let tstep = Tf/400
+  if tstep > 5p
+    let tstep = 5p
+  end
+  alterparam T = $&Tf
+  reset
+  tran $&tstep $&tstop
+  linearize s0q s1q s2q s3q c4q
+  let errc = 0
+  let k = 0
+  while k < 16
+    let ix = floor((k + 2.9)*const.Tf/const.tstep + 0.5)
+    let vv = s0q[ix]
+    let ex = const.x_s0q[k]
+    if (vv > 0.9) <> (ex > 0.5)
+      let errc = errc + 1
+    end
+    let vv = s1q[ix]
+    let ex = const.x_s1q[k]
+    if (vv > 0.9) <> (ex > 0.5)
+      let errc = errc + 1
+    end
+    let vv = s2q[ix]
+    let ex = const.x_s2q[k]
+    if (vv > 0.9) <> (ex > 0.5)
+      let errc = errc + 1
+    end
+    let vv = s3q[ix]
+    let ex = const.x_s3q[k]
+    if (vv > 0.9) <> (ex > 0.5)
+      let errc = errc + 1
+    end
+    let vv = c4q[ix]
+    let ex = const.x_c4q[k]
+    if (vv > 0.9) <> (ex > 0.5)
+      let errc = errc + 1
+    end
+    let k = k + 1
+  end
+  set err = "$&errc"
+  destroy all
+  let err = $err
+  if err = 0
+    let flo = fm
+  else
+    let fhi = fm
+  end
+  echo "  frequency search step $&it of 9 done"
+end
+
+- ---------------- SUMMARY
+let tcq_r_ps = floor(0.5+tcq_r*1e13)/10
+let tcq_f_ps = floor(0.5+tcq_f*1e13)/10
+let tcq_ps = floor(0.5+tcq*1e13)/10
+let hi_sr_ps = floor(0.5+hi_sr*1e13)/10
+let hi_sf_ps = floor(0.5+hi_sf*1e13)/10
+let tsu_ps = floor(0.5+tsu*1e13)/10
+let hi_hr_ps = floor(0.5+hi_hr*1e13)/10
+let hi_hf_ps = floor(0.5+hi_hf*1e13)/10
+let thold_ps = floor(0.5+thold*1e13)/10
+let tpd_ps = floor(0.5+tpd*1e13)/10
+let thu_ps = floor(0.5+thu*1e13)/10
+let tphl_s0_ps = floor(0.5+tphl_s0*1e13)/10
+let tplh_s0_ps = floor(0.5+tplh_s0*1e13)/10
+let tphl_s1_ps = floor(0.5+tphl_s1*1e13)/10
+let tplh_s1_ps = floor(0.5+tplh_s1*1e13)/10
+let tphl_s2_ps = floor(0.5+tphl_s2*1e13)/10
+let tplh_s2_ps = floor(0.5+tplh_s2*1e13)/10
+let tphl_s3_ps = floor(0.5+tphl_s3*1e13)/10
+let tplh_s3_ps = floor(0.5+tplh_s3*1e13)/10
+let tplh_c4_ps = floor(0.5+tplh_c4*1e13)/10
+let tphl_c4_ps = floor(0.5+tphl_c4*1e13)/10
+let fmax_g = floor(0.5+fmax*1e-6)/1000
+let fcq_g = floor(0.5+fcq*1e-6)/1000
+let flo_g = floor(0.5+flo*1e-6)/1000
+let pavg_uw = floor(0.5+pavg*1e7)/10
+let pdp_fj = floor(0.5+pdp*1e16)/10
+echo
+echo "================================================================"
+echo "   PRE-LAYOUT RESULTS  (VDD = 1.8 V, edges 50 ps)"
+echo "================================================================"
+echo " Q4  D flip-flop (setup/hold criterion: tcq grows <= 10 %)"
+echo "     tcq   (Q rising / Q falling) = $&tcq_r_ps ps / $&tcq_f_ps ps"
+echo "     tcq   (worst)                = $&tcq_ps ps"
+echo "     tsetup (D rising / D falling) = $&hi_sr_ps ps / $&hi_sf_ps ps"
+echo "     tsetup (worst)               = $&tsu_ps ps"
+echo "     thold (capture 1 / capture 0) = $&hi_hr_ps ps / $&hi_hf_ps ps"
+echo "     thold (worst)                = $&thold_ps ps"
+echo
+echo " Q9  A=1111, B=0000, C0 toggling (from 50% of C0)"
+echo "     S0 tpHL / tpLH = $&tphl_s0_ps / $&tplh_s0_ps ps"
+echo "     S1 tpHL / tpLH = $&tphl_s1_ps / $&tplh_s1_ps ps"
+echo "     S2 tpHL / tpLH = $&tphl_s2_ps / $&tplh_s2_ps ps"
+echo "     S3 tpHL / tpLH = $&tphl_s3_ps / $&tplh_s3_ps ps"
+echo "     C4 tpLH / tpHL = $&tplh_c4_ps / $&tphl_c4_ps ps"
+echo "     tpd,max        = $&tpd_ps ps"
+echo
+echo " Q10 fmax = 1/(tpd,max + tsetup + thold)   (thold used = $&thu_ps ps)"
+echo "     fmax                          = $&fmax_g GHz"
+echo " Q11 Pavg at fmax (10 cycles)      = $&pavg_uw uW"
+echo "     PDP = Pavg x tpd,max          = $&pdp_fj fJ"
+echo "================================================================"
+.endc
+.end

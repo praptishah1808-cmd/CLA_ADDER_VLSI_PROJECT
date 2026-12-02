@@ -1,0 +1,106 @@
+* Post-Layout Sum Generator Block Simulation
+.include TSMC_180nm.txt
+.option scale=90n
+
+* --- Magic Extraction Code Start ---
+M1000 s0 xor_2.bbar a_180_n52# vdd CMOSP w=40 l=2 ad=0.2n pd=50u as=0.2n ps=50u
+M1001 xor_8.abar p2 vdd vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=50u
+M1002 xor_8.abar p2 gnd Gnd CMOSN w=10 l=2 ad=50p pd=30u as=50p ps=30u
+M1003 s1 c1 a_455_n117# Gnd CMOSN w=20 l=2 ad=100p pd=30u as=100p ps=30u
+M1004 s3 c3 a_1005_n117# Gnd CMOSN w=20 l=2 ad=100p pd=30u as=100p ps=30u
+M1005 a_204_n117# xor_2.bbar s0 Gnd CMOSN w=20 l=2 ad=100p pd=30u as=100p ps=30u
+M1006 xor_2.abar p0 vdd vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=50u
+M1007 s0 c0 a_180_n117# Gnd CMOSN w=20 l=2 ad=100p pd=30u as=100p ps=30u
+M1008 xor_2.abar p0 gnd Gnd CMOSN w=10 l=2 ad=50p pd=30u as=50p ps=30u
+M1009 a_1005_n52# p3 vdd vdd CMOSP w=40 l=2 ad=0.2n pd=50u as=0.2n ps=90u
+M1010 s2 c2 a_730_n117# Gnd CMOSN w=20 l=2 ad=100p pd=30u as=100p ps=30u
+M1011 a_479_n117# xor_5.bbar s1 Gnd CMOSN w=20 l=2 ad=100p pd=30u as=100p ps=30u
+M1012 a_1029_n117# xor_11.bbar s3 Gnd CMOSN w=20 l=2 ad=100p pd=30u as=100p ps=30u
+M1013 s3 xor_11.bbar a_1005_n52# vdd CMOSP w=40 l=2 ad=0.2n pd=50u as=0.2n ps=50u
+M1014 gnd xor_2.abar a_204_n117# Gnd CMOSN w=20 l=2 ad=100p pd=50u as=100p ps=30u
+M1015 a_204_n52# c0 s0 vdd CMOSP w=40 l=2 ad=0.2n pd=50u as=0.2n ps=50u
+M1016 xor_11.bbar c3 vdd vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=50u
+M1017 a_730_n52# p2 vdd vdd CMOSP w=40 l=2 ad=0.2n pd=50u as=0.2n ps=90u
+M1018 xor_11.bbar c3 gnd Gnd CMOSN w=10 l=2 ad=50p pd=30u as=50p ps=30u
+M1019 a_754_n117# xor_8.bbar s2 Gnd CMOSN w=20 l=2 ad=100p pd=30u as=100p ps=30u
+M1020 a_1029_n52# c3 s3 vdd CMOSP w=40 l=2 ad=0.2n pd=50u as=0.2n ps=50u
+M1021 gnd xor_5.abar a_479_n117# Gnd CMOSN w=20 l=2 ad=100p pd=50u as=100p ps=30u
+M1022 gnd xor_11.abar a_1029_n117# Gnd CMOSN w=20 l=2 ad=100p pd=50u as=100p ps=30u
+M1023 xor_2.bbar c0 vdd vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=50u
+M1024 vdd xor_2.abar a_204_n52# vdd CMOSP w=40 l=2 ad=0.2n pd=90u as=0.2n ps=50u
+M1025 s2 xor_8.bbar a_730_n52# vdd CMOSP w=40 l=2 ad=0.2n pd=50u as=0.2n ps=50u
+M1026 xor_2.bbar c0 gnd Gnd CMOSN w=10 l=2 ad=50p pd=30u as=50p ps=30u
+M1027 xor_5.abar p1 vdd vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=50u
+M1028 vdd xor_11.abar a_1029_n52# vdd CMOSP w=40 l=2 ad=0.2n pd=90u as=0.2n ps=50u
+M1029 xor_5.abar p1 gnd Gnd CMOSN w=10 l=2 ad=50p pd=30u as=50p ps=30u
+M1030 a_754_n52# c2 s2 vdd CMOSP w=40 l=2 ad=0.2n pd=50u as=0.2n ps=50u
+M1031 xor_8.bbar c2 vdd vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=50u
+M1032 gnd xor_8.abar a_754_n117# Gnd CMOSN w=20 l=2 ad=100p pd=50u as=100p ps=30u
+M1033 xor_8.bbar c2 gnd Gnd CMOSN w=10 l=2 ad=50p pd=30u as=50p ps=30u
+M1034 a_455_n52# p1 vdd vdd CMOSP w=40 l=2 ad=0.2n pd=50u as=0.2n ps=90u
+M1035 vdd xor_8.abar a_754_n52# vdd CMOSP w=40 l=2 ad=0.2n pd=90u as=0.2n ps=50u
+M1036 xor_11.abar p3 vdd vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=50u
+M1037 a_180_n117# p0 gnd Gnd CMOSN w=20 l=2 ad=100p pd=30u as=100p ps=50u
+M1038 s1 xor_5.bbar a_455_n52# vdd CMOSP w=40 l=2 ad=0.2n pd=50u as=0.2n ps=50u
+M1039 a_730_n117# p2 gnd Gnd CMOSN w=20 l=2 ad=100p pd=30u as=100p ps=50u
+M1040 xor_11.abar p3 gnd Gnd CMOSN w=10 l=2 ad=50p pd=30u as=50p ps=30u
+M1041 a_479_n52# c1 s1 vdd CMOSP w=40 l=2 ad=0.2n pd=50u as=0.2n ps=50u
+M1042 xor_5.bbar c1 vdd vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=50u
+M1043 a_455_n117# p1 gnd Gnd CMOSN w=20 l=2 ad=100p pd=30u as=100p ps=50u
+M1044 a_1005_n117# p3 gnd Gnd CMOSN w=20 l=2 ad=100p pd=30u as=100p ps=50u
+M1045 xor_5.bbar c1 gnd Gnd CMOSN w=10 l=2 ad=50p pd=30u as=50p ps=30u
+M1046 a_180_n52# p0 vdd vdd CMOSP w=40 l=2 ad=0.2n pd=50u as=0.2n ps=90u
+M1047 vdd xor_5.abar a_479_n52# vdd CMOSP w=40 l=2 ad=0.2n pd=90u as=0.2n ps=50u
+C0 p2 c2 2.40799f
+C1 xor_5.abar s1 2.04421f
+C2 xor_11.abar s3 2.0199f
+C3 p3 c3 3.07218f
+C4 xor_8.abar s2 2.0199f
+C5 xor_11.bbar 0 2.02842f 
+C6 c3 0 6.9009f 
+C7 p3 0 3.06171f 
+C8 s1 0 2.33364f 
+C9 c2 0 2.67731f 
+C10 p2 0 2.52616f 
+C11 xor_5.bbar 0 2.42094f 
+C12 s0 0 6.41388f 
+C13 gnd 0 5.55422f 
+C14 c1 0 2.2562f 
+C15 xor_2.bbar 0 2.47401f 
+C16 xor_2.abar 0 2.14165f 
+C17 p0 0 2.1385f 
+C18 vdd 0 27.509401f 
+* --- Magic Extraction Code End ---
+
+* Supply Voltage (1.8V)
+Vdd vdd 0 1.8V
+
+* Input Voltage Sources
+* Staggered pulses for P (Propagate) and C (Carry) inputs to verify S = P XOR C logic
+Vp0 p0 0 PULSE(0 1.8 0 100p 100p 10n 20n)
+Vc0 c0 0 PULSE(0 1.8 0 100p 100p 20n 40n)
+
+Vp1 p1 0 PULSE(0 1.8 0 100p 100p 15n 30n)
+Vc1 c1 0 PULSE(0 1.8 0 100p 100p 30n 60n)
+
+Vp2 p2 0 PULSE(0 1.8 0 100p 100p 20n 40n)
+Vc2 c2 0 PULSE(0 1.8 0 100p 100p 40n 80n)
+
+Vp3 p3 0 PULSE(0 1.8 0 100p 100p 25n 50n)
+Vc3 c3 0 PULSE(0 1.8 0 100p 100p 50n 100n)
+
+* Simulation Commands
+.tran 0.1n 120n
+.control
+run
+set curplottitle= prapti-shah-2025112010-p1-sum_gen-post-layout
+
+* Plotting Bit 0 logic
+plot v(p0) v(c0)+2 v(s0)+4
+
+* Uncomment below to plot other bit slices if needed
+* plot v(p1) v(c1)+2 v(s1)+4
+* plot v(p2) v(c2)+2 v(s2)+4
+* plot v(p3) v(c3)+2 v(s3)+4
+.endc
+.end

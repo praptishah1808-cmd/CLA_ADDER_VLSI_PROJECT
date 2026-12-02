@@ -1,0 +1,120 @@
+Part II - Loaded post-layout propagation delays
+.include "extracted_cells.inc"
+
+Vdd vdd 0 1.8
+Vload vload 0 1.8
+Vmode mode_high 0 1.8
+Vcin cin0 0 PULSE(0 1.8 2n 50p 50p 5n 20n)
+Vupper upper_b4 0 PULSE(0 1.8 12n 50p 50p 5n 20n)
+Va0 a0 0 1.8
+Va1 a1 0 1.8
+Va2 a2 0 1.8
+Va3 a3 0 1.8
+Va4 a4 0 1.8
+Va5 a5 0 1.8
+Va6 a6 0 1.8
+Va7 a7 0 1.8
+Vb0 b0 0 0
+Vb1 b1 0 0
+Vb2 b2 0 0
+Vb3 b3 0 0
+Vb4 b4 0 0
+Vb5 b5 0 0
+Vb6 b6 0 0
+Vb7 b7 0 0
+
+Xd a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin0
++ ds0 ds1 ds2 ds3 ds4 ds5 ds6 ds7 dc0 dc1 vdd 0 baseline_adder_pex
+Xd_loads ds0 ds1 ds2 ds3 ds4 ds5 ds6 ds7 vload 0 postlayout_sum_loads
+
+Xw a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin0 0
++ ws0 ws1 ws2 ws3 ws4 ws5 ws6 ws7 wc0 wc1 vdd 0 simd_adder_pex
+Xw_loads ws0 ws1 ws2 ws3 ws4 ws5 ws6 ws7 vload 0 postlayout_sum_loads
+
+Xl a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 upper_b4 b5 b6 b7 cin0 mode_high
++ ls0 ls1 ls2 ls3 ls4 ls5 ls6 ls7 lc0 lc1 vdd 0 simd_adder_pex
+Xl_loads ls0 ls1 ls2 ls3 ls4 ls5 ls6 ls7 vload 0 postlayout_sum_loads
+.control
+tran 5p 20n
+set curplottitle=Prapti_shah-2025112010-P2-Extracted-SIMD-Delay
+* Q4(a) uses the rising CIN0 edge and falling S7 only.
+meas tran baseline_s7 trig v(cin0) val=0.9 rise=1 targ v(ds7) val=0.9 fall=1
+meas tran simd_s7 trig v(cin0) val=0.9 rise=1 targ v(ws7) val=0.9 fall=1
+let delay_penalty_ps = (simd_s7-baseline_s7)*1e12
+let delay_penalty_pct = 100*(simd_s7-baseline_s7)/baseline_s7
+
+echo Measuring baseline
+let baseline_worst = 0
+let rise_start = 1.9n
+let fall_start = 6.9n
+foreach node ds0 ds1 ds2 ds3 ds4 ds5 ds6 ds7
+  echo $node
+  meas tran delay_fall trig v(cin0) val=0.9 rise=1 td=$&rise_start targ v($node) val=0.9 fall=1 td=$&rise_start
+  meas tran delay_rise trig v(cin0) val=0.9 fall=1 td=$&fall_start targ v($node) val=0.9 rise=1 td=$&fall_start
+  let baseline_worst = max(baseline_worst,max(delay_fall,delay_rise))
+end
+foreach node dc0 dc1
+  echo $node
+  meas tran carry_rise trig v(cin0) val=0.9 rise=1 td=$&rise_start targ v($node) val=0.9 rise=1 td=$&rise_start
+  meas tran carry_fall trig v(cin0) val=0.9 fall=1 td=$&fall_start targ v($node) val=0.9 fall=1 td=$&fall_start
+  let baseline_worst = max(baseline_worst,max(carry_rise,carry_fall))
+end
+
+echo Measuring mode0
+let mode0_worst = 0
+let rise_start = 1.9n
+let fall_start = 6.9n
+foreach node ws0 ws1 ws2 ws3 ws4 ws5 ws6 ws7
+  echo $node
+  meas tran delay_fall trig v(cin0) val=0.9 rise=1 td=$&rise_start targ v($node) val=0.9 fall=1 td=$&rise_start
+  meas tran delay_rise trig v(cin0) val=0.9 fall=1 td=$&fall_start targ v($node) val=0.9 rise=1 td=$&fall_start
+  let mode0_worst = max(mode0_worst,max(delay_fall,delay_rise))
+end
+foreach node wc0 wc1
+  echo $node
+  meas tran carry_rise trig v(cin0) val=0.9 rise=1 td=$&rise_start targ v($node) val=0.9 rise=1 td=$&rise_start
+  meas tran carry_fall trig v(cin0) val=0.9 fall=1 td=$&fall_start targ v($node) val=0.9 fall=1 td=$&fall_start
+  let mode0_worst = max(mode0_worst,max(carry_rise,carry_fall))
+end
+
+echo Measuring mode1_lower
+let mode1_lower_worst = 0
+let rise_start = 1.9n
+let fall_start = 6.9n
+foreach node ls0 ls1 ls2 ls3
+  echo $node
+  meas tran delay_fall trig v(cin0) val=0.9 rise=1 td=$&rise_start targ v($node) val=0.9 fall=1 td=$&rise_start
+  meas tran delay_rise trig v(cin0) val=0.9 fall=1 td=$&fall_start targ v($node) val=0.9 rise=1 td=$&fall_start
+  let mode1_lower_worst = max(mode1_lower_worst,max(delay_fall,delay_rise))
+end
+foreach node lc0
+  echo $node
+  meas tran carry_rise trig v(cin0) val=0.9 rise=1 td=$&rise_start targ v($node) val=0.9 rise=1 td=$&rise_start
+  meas tran carry_fall trig v(cin0) val=0.9 fall=1 td=$&fall_start targ v($node) val=0.9 fall=1 td=$&fall_start
+  let mode1_lower_worst = max(mode1_lower_worst,max(carry_rise,carry_fall))
+end
+
+echo Measuring mode1_upper
+let mode1_upper_worst = 0
+let rise_start = 11.9n
+let fall_start = 16.9n
+foreach node ls4 ls5 ls6 ls7
+  echo $node
+  meas tran delay_fall trig v(upper_b4) val=0.9 rise=1 td=$&rise_start targ v($node) val=0.9 fall=1 td=$&rise_start
+  meas tran delay_rise trig v(upper_b4) val=0.9 fall=1 td=$&fall_start targ v($node) val=0.9 rise=1 td=$&fall_start
+  let mode1_upper_worst = max(mode1_upper_worst,max(delay_fall,delay_rise))
+end
+foreach node lc1
+  echo $node
+  meas tran carry_rise trig v(upper_b4) val=0.9 rise=1 td=$&rise_start targ v($node) val=0.9 rise=1 td=$&rise_start
+  meas tran carry_fall trig v(upper_b4) val=0.9 fall=1 td=$&fall_start targ v($node) val=0.9 fall=1 td=$&fall_start
+  let mode1_upper_worst = max(mode1_upper_worst,max(carry_rise,carry_fall))
+end
+
+let mode1_worst = max(mode1_lower_worst,mode1_upper_worst)
+print baseline_s7 simd_s7 delay_penalty_ps delay_penalty_pct
+print baseline_worst mode0_worst mode1_lower_worst mode1_upper_worst mode1_worst
+plot v(cin0) v(ds7)+2 v(ws7)+4
+plot v(cin0) v(ls3)+2 v(upper_b4)+4 v(ls7)+6
+.endc
+.end

@@ -1,0 +1,27 @@
+* Post-Layout 2-Input AND Gate Simulation
+.include TSMC_180nm.txt
+.option scale=90n
+
+* --- Magic Extraction Code Start ---
+M1000 nout b vdd w_n22_n17# CMOSP w=20 l=2 ad=100p pd=30u as=100p ps=50u
+M1001 vdd a nout w_n22_n17# CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=30u
+M1002 a_n9_n56# b gnd Gnd CMOSN w=20 l=2 ad=100p pd=30u as=100p ps=50u
+M1003 nout a a_n9_n56# Gnd CMOSN w=20 l=2 ad=100p pd=50u as=100p ps=30u
+M1004 out nout gnd Gnd CMOSN w=10 l=2 ad=50p pd=30u as=50p ps=30u
+M1005 out nout vdd w_n22_n17# CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=50u
+C0 w_n22_n17# 0 2.67773f 
+* --- Magic Extraction Code End ---
+
+* Voltage Sources (VDD = 1.8V for 180nm)
+Vdd vdd 0 1.8V
+Va a 0 PULSE(0 1.8 0 100p 100p 10n 20n)
+Vb b 0 PULSE(0 1.8 0 100p 100p 20n 40n)
+
+* Simulation Commands
+.tran 0.1n 100n
+.control
+run
+set curplottitle= prapti-shah-2025112010-p1-and2-post-layout
+plot v(a) v(b)+2 v(out)+4
+.endc
+.end

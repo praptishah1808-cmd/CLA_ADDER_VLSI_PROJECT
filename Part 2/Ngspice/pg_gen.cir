@@ -1,0 +1,16 @@
+* pg_gen: pre-layout netlist (same gates/sizing as subckts.cir)
+* ports: a0 a1 a2 a3 b0 b1 b2 b3 p0 p1 p2 p3 g0 g1 g2 g3 vdd gnd
+.subckt pg_gen a0 a1 a2 a3 b0 b1 b2 b3 p0 p1 p2 p3 g0 g1 g2 g3 vdd gnd
+* bit 0: g0 = a0.b0 ,  p0 = a0 xor b0
+xg0  a0 b0 g0 vdd gnd and2
+xp0  a0 b0 p0 vdd gnd xor
+* bit 1: g1 = a1.b1 ,  p1 = a1 xor b1
+xg1  a1 b1 g1 vdd gnd and2
+xp1  a1 b1 p1 vdd gnd xor
+* bit 2: g2 = a2.b2 ,  p2 = a2 xor b2
+xg2  a2 b2 g2 vdd gnd and2
+xp2  a2 b2 p2 vdd gnd xor
+* bit 3: g3 = a3.b3 ,  p3 = a3 xor b3
+xg3  a3 b3 g3 vdd gnd and2
+xp3  a3 b3 p3 vdd gnd xor
+.ends pg_gen

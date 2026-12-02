@@ -1,0 +1,39 @@
+* 3-Input AND Gate Testbench
+.include "TSMC_180nm.txt"
+.include "and3.cir"
+
+.param LAMBDA = 0.09u
+Vdd vdd gnd 1.8V
+
+VinA a gnd PULSE(0 1.8 0 0.1n 0.1n 5n 10n)
+VinB b gnd PULSE(0 1.8 0 0.1n 0.1n 10n 20n)
+VinC c gnd PULSE(0 1.8 0 0.1n 0.1n 20n 40n)
+
+X1 a b c out vdd gnd and3
+
+.tran 0.1n 50n
+
+.control
+run
+set curplottitle= Prapti_Shah_2025112010-p1_q3_and3
+set hcopydevtype=svg
+set color0=white
+set color1=black
+
+* ---- Delay (50% of 1.8V = 0.9V) ----
+* all inputs rise together at t=0 -> out rises
+meas tran tplh trig v(a) val=0.9 rise=1 targ v(out) val=0.9 rise=1
+* a falls at ~5.1n while b,c are high -> out falls
+meas tran tphl trig v(a) val=0.9 fall=1 targ v(out) val=0.9 fall=1
+let tpd = (tplh + tphl)/2
+print tpd
+
+* ---- Power (supply current is negative when sourcing) ----
+let pwr = -i(Vdd)*v(vdd)
+meas tran pavg avg pwr from=0 to=50n
+meas tran energy integ pwr from=0 to=50n
+meas tran ppeak max pwr from=0 to=50n
+
+plot v(a) v(b)+2 v(c)+4 v(out)+6
+.endc
+.end

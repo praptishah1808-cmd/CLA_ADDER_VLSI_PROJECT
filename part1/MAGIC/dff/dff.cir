@@ -1,0 +1,36 @@
+* Post-Layout TSPC D-Flip-Flop Simulation
+.include TSMC_180nm.txt
+.option scale=90n
+
+* --- Magic Extraction Code Start ---
+M1000 a_60_n39# a_27_n8# gnd Gnd CMOSN w=10 l=2 ad=50p pd=20u as=50p ps=30u
+M1001 a_60_n8# clk a_60_n39# Gnd CMOSN w=10 l=2 ad=50p pd=30u as=50p ps=20u
+M1002 a_n8_n8# d vdd vdd CMOSP w=20 l=2 ad=100p pd=30u as=100p ps=50u
+M1003 a_n8_n39# d gnd Gnd CMOSN w=10 l=2 ad=50p pd=30u as=50p ps=30u
+M1004 a_27_n8# clk vdd vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=50u
+M1005 a_27_n39# clk gnd Gnd CMOSN w=10 l=2 ad=50p pd=20u as=50p ps=30u
+M1006 a_27_n8# a_n8_n39# a_27_n39# Gnd CMOSN w=10 l=2 ad=50p pd=30u as=50p ps=20u
+M1007 a_n8_n39# clk a_n8_n8# vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=30u
+M1008 q a_60_n8# gnd Gnd CMOSN w=10 l=2 ad=50p pd=30u as=50p ps=30u
+M1009 a_60_n8# a_27_n8# vdd vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=50u
+M1010 q a_60_n8# vdd vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=50u
+C0 vdd 0 4.9425f 
+* --- Magic Extraction Code End ---
+
+* Voltage Sources
+Vdd vdd 0 1.8V
+Vclk clk 0 PULSE(0 1.8 0 100p 100p 10n 20n)
+* D input changes just before the second clock rising edge to test capture
+Vd d 0 PULSE(0 1.8 15n 100p 100p 20n 40n)
+
+* Simulation Commands
+.tran 0.1n 60n
+.control
+run
+set curplottitle= prapti-shah-2025112010-p1-dff-post-layout
+plot v(clk) v(d)+2 v(q)+4
+
+* Measure Clock-to-Q Delay (tcq) on the first rising edge where D is captured
+meas tran tcq trig v(clk) val=0.9 rise=2 targ v(q) val=0.9 rise=1
+.endc
+.end

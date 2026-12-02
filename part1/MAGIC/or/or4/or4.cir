@@ -1,0 +1,33 @@
+* Post-Layout 4-Input OR Gate Simulation
+.include TSMC_180nm.txt
+.option scale=90n
+
+* --- Magic Extraction Code Start ---
+M1000 out nout vdd vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=50u
+M1001 out nout gnd Gnd CMOSN w=10 l=2 ad=50p pd=30u as=50p ps=30u
+M1002 a_n15_n12# b a_n27_n12# vdd CMOSP w=80 l=2 ad=0.4n pd=90u as=0.4n ps=90u
+M1003 a_n27_n12# a vdd vdd CMOSP w=80 l=2 ad=0.4n pd=90u as=0.4n ps=0.17m
+M1004 gnd b nout Gnd CMOSN w=10 l=2 ad=50p pd=20u as=50p ps=20u
+M1005 a_n3_n12# c a_n15_n12# vdd CMOSP w=80 l=2 ad=0.4n pd=90u as=0.4n ps=90u
+M1006 nout d a_n3_n12# vdd CMOSP w=80 l=2 ad=0.4n pd=0.17m as=0.4n ps=90u
+M1007 nout a gnd Gnd CMOSN w=10 l=2 ad=50p pd=20u as=50p ps=30u
+M1008 nout c gnd Gnd CMOSN w=10 l=2 ad=50p pd=20u as=50p ps=20u
+M1009 gnd d nout Gnd CMOSN w=10 l=2 ad=50p pd=30u as=50p ps=20u
+C0 vdd 0 8.848519f 
+* --- Magic Extraction Code End ---
+
+* Voltage Sources
+Vdd vdd 0 1.8V
+Va a 0 PULSE(0 1.8 0 100p 100p 10n 20n)
+Vb b 0 PULSE(0 1.8 0 100p 100p 20n 40n)
+Vc c 0 PULSE(0 1.8 0 100p 100p 40n 80n)
+Vd d 0 PULSE(0 1.8 0 100p 100p 80n 160n)
+
+* Simulation Commands
+.tran 0.1n 200n
+.control
+run
+set curplottitle= prapti-shah-2025112010-p1-or4-post-layout
+plot v(a) v(b)+2 v(c)+4 v(d)+6 v(out)+8
+.endc
+.end

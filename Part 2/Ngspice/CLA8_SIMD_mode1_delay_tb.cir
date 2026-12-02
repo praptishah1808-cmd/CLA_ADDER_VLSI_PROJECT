@@ -1,0 +1,51 @@
+* Worst-Case Delay Testbench: SIMD Dual 4-bit Mode (SIMD_MODE = 1)
+.include TSMC_180nm.txt
+.include CLA8_SIMD.cir
+
+VDD vdd 0 1.8
+VLOAD vdd_load 0 1.8
+
+* A = 0xFF, B = 0x00 (except B4 pulses for upper lane), CIN0 pulses for lower lane
+Va7 a7 0 1.8
+Va6 a6 0 1.8
+Va5 a5 0 1.8
+Va4 a4 0 1.8
+Va3 a3 0 1.8
+Va2 a2 0 1.8
+Va1 a1 0 1.8
+Va0 a0 0 1.8
+
+Vb7 b7 0 0
+Vb6 b6 0 0
+Vb5 b5 0 0
+Vb4 b4 0 PULSE(0 1.8 2n 50p 50p 5n 10n)
+Vb3 b3 0 0
+Vb2 b2 0 0
+Vb1 b1 0 0
+Vb0 b0 0 0
+
+Vcin0 cin0 0 PULSE(0 1.8 2n 50p 50p 5n 10n)
+Vmode simd_mode 0 1.8
+
+Xdut a7 a6 a5 a4 a3 a2 a1 a0 b7 b6 b5 b4 b3 b2 b1 b0 cin0 simd_mode s7 s6 s5 s4 s3 s2 s1 s0 cout0 cout1 vdd 0 CLA8_SIMD
+
+Xld0 s0 l0 vdd_load 0 inv_std
+Xld1 s1 l1 vdd_load 0 inv_std
+Xld2 s2 l2 vdd_load 0 inv_std
+Xld3 s3 l3 vdd_load 0 inv_std
+Xld4 s4 l4 vdd_load 0 inv_std
+Xld5 s5 l5 vdd_load 0 inv_std
+Xld6 s6 l6 vdd_load 0 inv_std
+Xld7 s7 l7 vdd_load 0 inv_std
+
+.control
+tran 5p 12n
+meas tran tphl_s3 TRIG v(cin0) VAL=0.9 RISE=1 TARG v(s3) VAL=0.9 FALL=1
+meas tran tplh_s3 TRIG v(cin0) VAL=0.9 FALL=1 TARG v(s3) VAL=0.9 RISE=1
+meas tran tphl_s7 TRIG v(b4)   VAL=0.9 RISE=1 TARG v(s7) VAL=0.9 FALL=1
+meas tran tplh_s7 TRIG v(b4)   VAL=0.9 FALL=1 TARG v(s7) VAL=0.9 RISE=1
+let tpd_lower = max(tphl_s3, tplh_s3)
+let tpd_upper = max(tphl_s7, tplh_s7)
+print tpd_lower tpd_upper
+.endc
+.end

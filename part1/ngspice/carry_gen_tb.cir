@@ -1,0 +1,51 @@
+* testbench: carry_gen (pre-layout)
+
+.include "TSMC_180nm.txt"
+.include "NOT.cir"
+.include "and2.cir"
+.include "and3.cir"
+.include "and4.cir"
+.include "and5.cir"
+.include "or2.cir"
+.include "or3.cir"
+.include "or4.cir"
+.include "or5.cir"
+.include "xor.cir"
+.include "TSPC-DFF.cir"
+.include "carry_gen.cir"
+.param SUPPLY=1.8
+.param lambda=90n
+.global gnd vdd
+Vdd vdd gnd 'SUPPLY'
+
+xdut p0 p1 p2 p3 g0 g1 g2 g3 c0 c1 c2 c3 c4 vdd gnd carry_gen
+
+* load: each output drives a 20L/10L (W in lambda) inverter
+xld_c1 c1_ld c1 vdd gnd inv
+xld_c2 c2_ld c2 vdd gnd inv
+xld_c3 c3_ld c3 vdd gnd inv
+xld_c4 c4_ld c4 vdd gnd inv
+
+* stimulus
+vp0 p0 gnd pulse(0 1.8 0 50p 50p 3.95n 8n)
+vp1 p1 gnd pulse(0 1.8 0 50p 50p 7.95n 16n)
+vp2 p2 gnd pulse(0 1.8 0 50p 50p 15.95n 32n)
+vp3 p3 gnd pulse(0 1.8 0 50p 50p 31.95n 64n)
+vg0 g0 gnd pulse(0 1.8 0 50p 50p 63.95n 128n)
+vg1 g1 gnd pulse(0 1.8 0 50p 50p 127.95n 256n)
+vg2 g2 gnd pulse(0 1.8 0 50p 50p 255.95n 512n)
+vg3 g3 gnd pulse(0 1.8 0 50p 50p 511.95n 1024n)
+vc0 c0 gnd pulse(0 1.8 0 50p 50p 1023.95n 2048n)
+
+.tran 10p 2048n
+.control
+run
+set hcopypscolor = 1
+set color0=white
+set color1=black
+set curplottitle="prapti_shah_2025112010-Q3-carry_gen"
+plot v(c4)+0 v(c3)+2 v(c2)+4 v(c1)+6 v(c0)+8 v(g3)+10 v(g2)+12 v(g1)+14 v(g0)+16 v(p3)+18 v(p2)+20 v(p1)+22 v(p0)+24
+* uncomment to save waveforms for checking:
+* wrdata carry_gen_wave.txt v(p0) v(p1) v(p2) v(p3) v(g0) v(g1) v(g2) v(g3) v(c0) v(c1) v(c2) v(c3) v(c4)
+.endc
+.end

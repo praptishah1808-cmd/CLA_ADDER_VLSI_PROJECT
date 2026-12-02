@@ -1,0 +1,33 @@
+* Post-Layout XOR Gate Simulation
+.include TSMC_180nm.txt
+.option scale=90n
+
+* --- Magic Extraction Code Start ---
+M1000 vdd abar a_6_n16# vdd CMOSP w=40 l=2 ad=0.2n pd=90u as=0.2n ps=50u
+M1001 a_n18_n16# a vdd vdd CMOSP w=40 l=2 ad=0.2n pd=50u as=0.2n ps=90u
+M1002 gnd abar a_6_n81# Gnd CMOSN w=20 l=2 ad=100p pd=50u as=100p ps=30u
+M1003 a_6_n16# b out vdd CMOSP w=40 l=2 ad=0.2n pd=50u as=0.2n ps=50u
+M1004 out bbar a_n18_n16# vdd CMOSP w=40 l=2 ad=0.2n pd=50u as=0.2n ps=50u
+M1005 a_n18_n81# a gnd Gnd CMOSN w=20 l=2 ad=100p pd=30u as=100p ps=50u
+M1006 a_6_n81# bbar out Gnd CMOSN w=20 l=2 ad=100p pd=30u as=100p ps=30u
+M1007 out b a_n18_n81# Gnd CMOSN w=20 l=2 ad=100p pd=30u as=100p ps=30u
+C0 vdd 0 3.75954f 
+* --- Magic Extraction Code End ---
+
+* Supply Voltage (1.8V)
+Vdd vdd 0 1.8V
+
+* Input Voltage Sources (including inverted signals for abar and bbar)
+Va a 0 PULSE(0 1.8 0 100p 100p 10n 20n)
+Vabar abar 0 PULSE(1.8 0 0 100p 100p 10n 20n)
+Vb b 0 PULSE(0 1.8 0 100p 100p 20n 40n)
+Vbbar bbar 0 PULSE(1.8 0 0 100p 100p 20n 40n)
+
+* Simulation Commands
+.tran 0.1n 100n
+.control
+run
+set curplottitle= prapti-shah-2025112010-p1-xor-post-layout
+plot v(a) v(b)+2 v(out)+4
+.endc
+.end

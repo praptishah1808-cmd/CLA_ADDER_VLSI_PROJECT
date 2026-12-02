@@ -1,0 +1,184 @@
+* Post-Layout Carry Lookahead (CLA) Generator Simulation
+.include TSMC_180nm.txt
+.option scale=90n
+
+* --- Magic Extraction Code Start ---
+M1000 and4_11.nout p2 vdd vdd CMOSP w=20 l=2 ad=100p pd=30u as=100p ps=30u
+M1001 or2_1.nout g0 gnd Gnd CMOSN w=10 l=2 ad=50p pd=20u as=50p ps=30u
+M1002 and5_12.nout c0 vdd vdd CMOSP w=20 l=2 ad=100p pd=30u as=100p ps=50u
+M1003 or5_13.nout g3 a_1691_n112# vdd CMOSP w=100 l=2 ad=0.5n pd=0.21m as=0.5n ps=0.11m
+M1004 and4_7.nout c0 vdd vdd CMOSP w=20 l=2 ad=100p pd=30u as=100p ps=50u
+M1005 or5_13.c and3_10.nout vdd vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=50u
+M1006 or4_8.nout or4_8.d a_1001_n91# vdd CMOSP w=80 l=2 ad=0.4n pd=0.17m as=0.4n ps=90u
+M1007 and2_0.nout p0 a_36_n82# Gnd CMOSN w=20 l=2 ad=100p pd=50u as=100p ps=30u
+M1008 or5_13.nout or5_13.e gnd Gnd CMOSN w=10 l=2 ad=50p pd=20u as=50p ps=30u
+M1009 a_1515_n130# p1 a_1503_n130# Gnd CMOSN w=50 l=2 ad=0.25n pd=60u as=0.25n ps=60u
+M1010 vdd p3 and4_11.nout vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=30u
+M1011 vdd p2 and4_7.nout vdd CMOSP w=20 l=2 ad=100p pd=30u as=100p ps=30u
+M1012 or5_13.c and3_10.nout gnd Gnd CMOSN w=10 l=2 ad=50p pd=30u as=50p ps=30u
+M1013 a_599_n82# g1 gnd Gnd CMOSN w=20 l=2 ad=100p pd=30u as=100p ps=50u
+M1014 and4_7.nout p0 a_865_n115# Gnd CMOSN w=40 l=2 ad=0.2n pd=90u as=0.2n ps=50u
+M1015 gnd or2_1.b or2_1.nout Gnd CMOSN w=10 l=2 ad=50p pd=30u as=50p ps=20u
+M1016 gnd or4_8.b or4_8.nout Gnd CMOSN w=10 l=2 ad=50p pd=20u as=50p ps=20u
+M1017 a_1372_n115# p2 a_1360_n115# Gnd CMOSN w=40 l=2 ad=0.2n pd=50u as=0.2n ps=50u
+M1018 a_1106_n82# g2 gnd Gnd CMOSN w=20 l=2 ad=100p pd=30u as=100p ps=50u
+M1019 and4_7.nout p1 vdd vdd CMOSP w=20 l=2 ad=100p pd=30u as=100p ps=30u
+M1020 and2_0.nout c0 vdd vdd CMOSP w=20 l=2 ad=100p pd=30u as=100p ps=50u
+M1021 and3_10.nout g1 vdd vdd CMOSP w=20 l=2 ad=100p pd=30u as=100p ps=50u
+M1022 c3 or4_8.nout gnd Gnd CMOSN w=10 l=2 ad=50p pd=30u as=50p ps=30u
+M1023 or4_8.c and3_6.nout vdd vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=50u
+M1024 and2_9.nout p3 a_1106_n82# Gnd CMOSN w=20 l=2 ad=100p pd=50u as=100p ps=30u
+M1025 or3_4.b and2_3.nout vdd vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=50u
+M1026 gnd or5_13.d or5_13.nout Gnd CMOSN w=10 l=2 ad=50p pd=20u as=50p ps=20u
+M1027 a_1655_n112# or5_13.e vdd vdd CMOSP w=100 l=2 ad=0.5n pd=0.11m as=0.5n ps=0.21m
+M1028 a_1527_n130# p2 a_1515_n130# Gnd CMOSN w=50 l=2 ad=0.25n pd=60u as=0.25n ps=60u
+M1029 a_841_n115# c0 gnd Gnd CMOSN w=40 l=2 ad=0.2n pd=50u as=0.2n ps=90u
+M1030 or4_8.c and3_6.nout gnd Gnd CMOSN w=10 l=2 ad=50p pd=30u as=50p ps=30u
+M1031 vdd p0 and4_7.nout vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=30u
+M1032 vdd p0 and2_0.nout vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=30u
+M1033 or2_1.b and2_0.nout vdd vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=50u
+M1034 vdd p2 and3_10.nout vdd CMOSP w=20 l=2 ad=100p pd=30u as=100p ps=30u
+M1035 or3_4.b and2_3.nout gnd Gnd CMOSN w=10 l=2 ad=50p pd=30u as=50p ps=30u
+M1036 or4_8.nout or4_8.c gnd Gnd CMOSN w=10 l=2 ad=50p pd=20u as=50p ps=20u
+M1037 and4_11.nout p3 a_1372_n115# Gnd CMOSN w=40 l=2 ad=0.2n pd=90u as=0.2n ps=50u
+M1038 or5_13.e and5_12.nout vdd vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=50u
+M1039 vdd p0 and5_12.nout vdd CMOSP w=20 l=2 ad=100p pd=30u as=100p ps=30u
+M1040 and3_10.y g1 gnd Gnd CMOSN w=30 l=2 ad=0.15n pd=40u as=0.15n ps=70u
+M1041 and2_5.nout g1 vdd vdd CMOSP w=20 l=2 ad=100p pd=30u as=100p ps=50u
+M1042 or2_1.b and2_0.nout gnd Gnd CMOSN w=10 l=2 ad=50p pd=30u as=50p ps=30u
+M1043 and3_10.nout p3 vdd vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=30u
+M1044 or5_13.e and5_12.nout gnd Gnd CMOSN w=10 l=2 ad=50p pd=30u as=50p ps=30u
+M1045 a_482_n71# g1 vdd vdd CMOSP w=60 l=2 ad=0.3n pd=70u as=0.3n ps=0.13m
+M1046 or4_8.d and4_7.nout vdd vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=50u
+M1047 c1 or2_1.nout vdd vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=50u
+M1048 and2_9.nout g2 vdd vdd CMOSP w=20 l=2 ad=100p pd=30u as=100p ps=50u
+M1049 and3_6.nout g0 vdd vdd CMOSP w=20 l=2 ad=100p pd=30u as=100p ps=50u
+M1050 a_977_n91# g2 vdd vdd CMOSP w=80 l=2 ad=0.4n pd=90u as=0.4n ps=0.17m
+M1051 and5_12.nout p1 vdd vdd CMOSP w=20 l=2 ad=100p pd=30u as=100p ps=30u
+M1052 or5_13.nout or5_13.c gnd Gnd CMOSN w=10 l=2 ad=50p pd=20u as=50p ps=20u
+M1053 a_1667_n112# or5_13.d a_1655_n112# vdd CMOSP w=100 l=2 ad=0.5n pd=0.11m as=0.5n ps=0.11m
+M1054 and3_10.x p2 and3_10.y Gnd CMOSN w=30 l=2 ad=0.15n pd=40u as=0.15n ps=40u
+M1055 and5_12.nout p3 a_1527_n130# Gnd CMOSN w=50 l=2 ad=0.25n pd=0.11m as=0.25n ps=60u
+M1056 or4_8.d and4_7.nout gnd Gnd CMOSN w=10 l=2 ad=50p pd=30u as=50p ps=30u
+M1057 and2_5.nout p2 a_599_n82# Gnd CMOSN w=20 l=2 ad=100p pd=50u as=100p ps=30u
+M1058 c1 or2_1.nout gnd Gnd CMOSN w=10 l=2 ad=50p pd=30u as=50p ps=30u
+M1059 or5_13.d and4_11.nout vdd vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=50u
+M1060 vdd p1 and3_6.nout vdd CMOSP w=20 l=2 ad=100p pd=30u as=100p ps=30u
+M1061 a_494_n71# or3_4.b a_482_n71# vdd CMOSP w=60 l=2 ad=0.3n pd=70u as=0.3n ps=70u
+M1062 gnd or4_8.d or4_8.nout Gnd CMOSN w=10 l=2 ad=50p pd=30u as=50p ps=20u
+M1063 a_1348_n115# g0 gnd Gnd CMOSN w=40 l=2 ad=0.2n pd=50u as=0.2n ps=90u
+M1064 or5_13.d and4_11.nout gnd Gnd CMOSN w=10 l=2 ad=50p pd=30u as=50p ps=30u
+M1065 and3_10.nout p3 and3_10.x Gnd CMOSN w=30 l=2 ad=0.15n pd=70u as=0.15n ps=40u
+M1066 or5_13.b and2_9.nout vdd vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=50u
+M1067 vdd p3 and2_9.nout vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=30u
+M1068 c4 or5_13.nout vdd vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=50u
+M1069 a_989_n91# or4_8.b a_977_n91# vdd CMOSP w=80 l=2 ad=0.4n pd=90u as=0.4n ps=90u
+M1070 vdd p2 and5_12.nout vdd CMOSP w=20 l=2 ad=100p pd=30u as=100p ps=30u
+M1071 and3_6.y g0 gnd Gnd CMOSN w=30 l=2 ad=0.15n pd=40u as=0.15n ps=70u
+M1072 and3_2.nout c0 vdd vdd CMOSP w=20 l=2 ad=100p pd=30u as=100p ps=50u
+M1073 or5_13.b and2_9.nout gnd Gnd CMOSN w=10 l=2 ad=50p pd=30u as=50p ps=30u
+M1074 c4 or5_13.nout gnd Gnd CMOSN w=10 l=2 ad=50p pd=30u as=50p ps=30u
+M1075 and3_6.nout p2 vdd vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=30u
+M1076 c2 or3_4.nout vdd vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=50u
+M1077 and3_6.x p1 and3_6.y Gnd CMOSN w=30 l=2 ad=0.15n pd=40u as=0.15n ps=40u
+M1078 a_142_n53# g0 vdd vdd CMOSP w=40 l=2 ad=0.2n pd=50u as=0.2n ps=90u
+M1079 gnd or5_13.b or5_13.nout Gnd CMOSN w=10 l=2 ad=50p pd=20u as=50p ps=20u
+M1080 a_1679_n112# or5_13.c a_1667_n112# vdd CMOSP w=100 l=2 ad=0.5n pd=0.11m as=0.5n ps=0.11m
+M1081 a_1001_n91# or4_8.c a_989_n91# vdd CMOSP w=80 l=2 ad=0.4n pd=90u as=0.4n ps=90u
+M1082 c2 or3_4.nout gnd Gnd CMOSN w=10 l=2 ad=50p pd=30u as=50p ps=30u
+M1083 a_370_n82# g0 gnd Gnd CMOSN w=20 l=2 ad=100p pd=30u as=100p ps=50u
+M1084 and5_12.nout p3 vdd vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=30u
+M1085 or3_4.c and3_2.nout vdd vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=50u
+M1086 vdd p1 and3_2.nout vdd CMOSP w=20 l=2 ad=100p pd=30u as=100p ps=30u
+M1087 a_1491_n130# c0 gnd Gnd CMOSN w=50 l=2 ad=0.25n pd=60u as=0.25n ps=0.11m
+M1088 and3_2.y c0 gnd Gnd CMOSN w=30 l=2 ad=0.15n pd=40u as=0.15n ps=70u
+M1089 or3_4.c and3_2.nout gnd Gnd CMOSN w=10 l=2 ad=50p pd=30u as=50p ps=30u
+M1090 a_1360_n115# p1 a_1348_n115# Gnd CMOSN w=40 l=2 ad=0.2n pd=50u as=0.2n ps=50u
+M1091 and2_3.nout p1 a_370_n82# Gnd CMOSN w=20 l=2 ad=100p pd=50u as=100p ps=30u
+M1092 and3_6.nout p2 and3_6.x Gnd CMOSN w=30 l=2 ad=0.15n pd=70u as=0.15n ps=40u
+M1093 or2_1.nout or2_1.b a_142_n53# vdd CMOSP w=40 l=2 ad=0.2n pd=90u as=0.2n ps=50u
+M1094 or4_8.b and2_5.nout vdd vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=50u
+M1095 vdd p2 and2_5.nout vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=30u
+M1096 a_853_n115# p2 a_841_n115# Gnd CMOSN w=40 l=2 ad=0.2n pd=50u as=0.2n ps=50u
+M1097 or3_4.nout g1 gnd Gnd CMOSN w=10 l=2 ad=50p pd=20u as=50p ps=30u
+M1098 and3_2.nout p0 vdd vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=30u
+M1099 or4_8.b and2_5.nout gnd Gnd CMOSN w=10 l=2 ad=50p pd=30u as=50p ps=30u
+M1100 c3 or4_8.nout vdd vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=50u
+M1101 and3_2.x p1 and3_2.y Gnd CMOSN w=30 l=2 ad=0.15n pd=40u as=0.15n ps=40u
+M1102 a_1691_n112# or5_13.b a_1679_n112# vdd CMOSP w=100 l=2 ad=0.5n pd=0.11m as=0.5n ps=0.11m
+M1103 and4_11.nout g0 vdd vdd CMOSP w=20 l=2 ad=100p pd=30u as=100p ps=50u
+M1104 or5_13.nout g3 gnd Gnd CMOSN w=10 l=2 ad=50p pd=30u as=50p ps=20u
+M1105 or3_4.nout or3_4.c a_494_n71# vdd CMOSP w=60 l=2 ad=0.3n pd=0.13m as=0.3n ps=70u
+M1106 or3_4.nout or3_4.c gnd Gnd CMOSN w=10 l=2 ad=50p pd=30u as=50p ps=20u
+M1107 a_1503_n130# p0 a_1491_n130# Gnd CMOSN w=50 l=2 ad=0.25n pd=60u as=0.25n ps=60u
+M1108 and3_2.nout p0 and3_2.x Gnd CMOSN w=30 l=2 ad=0.15n pd=70u as=0.15n ps=40u
+M1109 and2_3.nout g0 vdd vdd CMOSP w=20 l=2 ad=100p pd=30u as=100p ps=50u
+M1110 a_865_n115# p1 a_853_n115# Gnd CMOSN w=40 l=2 ad=0.2n pd=50u as=0.2n ps=50u
+M1111 vdd p1 and4_11.nout vdd CMOSP w=20 l=2 ad=100p pd=30u as=100p ps=30u
+M1112 gnd or3_4.b or3_4.nout Gnd CMOSN w=10 l=2 ad=50p pd=20u as=50p ps=20u
+M1113 or4_8.nout g2 gnd Gnd CMOSN w=10 l=2 ad=50p pd=20u as=50p ps=30u
+M1114 a_36_n82# c0 gnd Gnd CMOSN w=20 l=2 ad=100p pd=30u as=100p ps=50u
+M1115 vdd p1 and2_3.nout vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=30u
+C0 c1 g3 2.51333f
+C1 or4_8.b or4_8.c 2.70722f
+C2 p2 p3 9.95862f
+C3 g3 p3 2.57346f
+C4 c0 p1 2.16075f
+C5 g0 p1 6.00994f
+C6 c1 c2 2.11835f
+C7 or3_4.b or3_4.c 2.52062f
+C8 p1 p2 12.228299f
+C9 g0 c0 2.30365f
+C10 g0 g1 2.08963f
+C11 c0 p2 2.22193f
+C12 g1 p2 3.71926f
+C13 p0 p1 9.5341f
+C14 or4_8.c or4_8.d 2.85936f
+C15 c0 p0 6.79636f
+C16 c3 0 4.81839f 
+C17 p3 0 4.1429f 
+C18 g3 0 3.49997f 
+C19 or5_13.b 0 4.30623f 
+C20 or5_13.d 0 2.05993f 
+C21 c2 0 2.56952f 
+C22 p2 0 4.70321f 
+C23 or4_8.d 0 2.04248f 
+C24 or4_8.c 0 2.36533f 
+C25 or4_8.b 0 2.37288f 
+C26 g2 0 7.25927f 
+C27 gnd 0 11.4953f 
+C28 c1 0 3.42104f 
+C29 p1 0 4.357069f 
+C30 p0 0 3.54814f 
+C31 c0 0 4.24374f 
+C32 or3_4.c 0 2.29071f 
+C33 g1 0 2.948f 
+C34 g0 0 3.76819f 
+C35 vdd 0 68.515495f 
+* --- Magic Extraction Code End ---
+
+* Supply Voltage (1.8V)
+Vdd vdd 0 1.8V
+
+* Input Voltage Sources 
+* We provide staggered pulses across the propagates and generates to trigger the carry chain.
+Vp0 p0 0 PULSE(0 1.8 0 100p 100p 10n 20n)
+Vg0 g0 0 PULSE(0 1.8 0 100p 100p 20n 40n)
+Vp1 p1 0 PULSE(0 1.8 0 100p 100p 30n 60n)
+Vg1 g1 0 PULSE(0 1.8 0 100p 100p 40n 80n)
+Vp2 p2 0 PULSE(0 1.8 0 100p 100p 50n 100n)
+Vg2 g2 0 PULSE(0 1.8 0 100p 100p 60n 120n)
+Vp3 p3 0 PULSE(0 1.8 0 100p 100p 70n 140n)
+Vg3 g3 0 PULSE(0 1.8 0 100p 100p 80n 160n)
+
+* Toggle C0 to test full propagation through the C1-C4 chain
+Vc0 c0 0 PULSE(0 1.8 0 100p 100p 160n 320n)
+
+* Simulation Commands
+.tran 0.1n 400n
+.control
+run
+set curplottitle= prapti-shah-2025112010-p1-carry_gen-post-layout
+plot v(c0) v(c1)+2 v(c2)+4 v(c3)+6 v(c4)+8
+.endc
+.end

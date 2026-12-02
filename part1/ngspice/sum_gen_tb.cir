@@ -1,0 +1,50 @@
+* testbench: sum_gen (pre-layout)
+.include "sum_gen.cir"
+.include "TSMC_180nm.txt"
+.include "NOT.cir"
+.include "and2.cir"
+.include "and3.cir"
+.include "and4.cir"
+.include "and5.cir"
+.include "or2.cir"
+.include "or3.cir"
+.include "or4.cir"
+.include "or5.cir"
+.include "xor.cir"
+.include "TSPC-DFF.cir"
+.include "carry_gen.cir"
+.param SUPPLY=1.8
+.param lambda=90n
+.global gnd vdd
+Vdd vdd gnd 'SUPPLY'
+
+xdut p0 p1 p2 p3 c0 c1 c2 c3 s0 s1 s2 s3 vdd gnd sum_gen
+
+* load: each output drives a 20L/10L (W in lambda) inverter
+xld_s0 s0_ld s0 vdd gnd inv
+xld_s1 s1_ld s1 vdd gnd inv
+xld_s2 s2_ld s2 vdd gnd inv
+xld_s3 s3_ld s3 vdd gnd inv
+
+* stimulus
+vp0 p0 gnd pulse(0 1.8 0 50p 50p 3.95n 8n)
+vp1 p1 gnd pulse(0 1.8 0 50p 50p 7.95n 16n)
+vp2 p2 gnd pulse(0 1.8 0 50p 50p 15.95n 32n)
+vp3 p3 gnd pulse(0 1.8 0 50p 50p 31.95n 64n)
+vc0 c0 gnd pulse(0 1.8 0 50p 50p 63.95n 128n)
+vc1 c1 gnd pulse(0 1.8 0 50p 50p 127.95n 256n)
+vc2 c2 gnd pulse(0 1.8 0 50p 50p 255.95n 512n)
+vc3 c3 gnd pulse(0 1.8 0 50p 50p 511.95n 1024n)
+
+.tran 10p 1024n
+.control
+run
+set hcopypscolor = 1
+set color0=white
+set color1=black
+set curplottitle="prapti_shah_2025112010-Q3-sum_gen"
+plot v(s3)+0 v(s2)+2 v(s1)+4 v(s0)+6 v(c3)+8 v(c2)+10 v(c1)+12 v(c0)+14 v(p3)+16 v(p2)+18 v(p1)+20 v(p0)+22
+* uncomment to save waveforms for checking:
+* wrdata sum_gen_wave.txt v(p0) v(p1) v(p2) v(p3) v(c0) v(c1) v(c2) v(c3) v(s0) v(s1) v(s2) v(s3)
+.endc
+.end

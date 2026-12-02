@@ -1,0 +1,51 @@
+* Worst-Case Delay Testbench: Baseline Direct 8-bit CLA
+.include TSMC_180nm.txt
+.include CLA8_Direct.cir
+.include carry_gate.cir
+
+VDD vdd 0 1.8
+VLOAD vdd_load 0 1.8
+
+* Worst-case vector: A = 0xFF, B = 0x00, CIN0 toggles 0 -> 1 -> 0
+Va7 a7 0 1.8
+Va6 a6 0 1.8
+Va5 a5 0 1.8
+Va4 a4 0 1.8
+Va3 a3 0 1.8
+Va2 a2 0 1.8
+Va1 a1 0 1.8
+Va0 a0 0 1.8
+
+Vb7 b7 0 0
+Vb6 b6 0 0
+Vb5 b5 0 0
+Vb4 b4 0 0
+Vb3 b3 0 0
+Vb2 b2 0 0
+Vb1 b1 0 0
+Vb0 b0 0 0
+
+Vcin0 cin0 0 PULSE(0 1.8 2n 50p 50p 5n 10n)
+
+Xdut a7 a6 a5 a4 a3 a2 a1 a0 b7 b6 b5 b4 b3 b2 b1 b0 cin0 s7 s6 s5 s4 s3 s2 s1 s0 cout0 cout1 vdd 0 CLA8_Direct
+
+Xld0 s0 l0 vdd_load 0 inv_std
+Xld1 s1 l1 vdd_load 0 inv_std
+Xld2 s2 l2 vdd_load 0 inv_std
+Xld3 s3 l3 vdd_load 0 inv_std
+Xld4 s4 l4 vdd_load 0 inv_std
+Xld5 s5 l5 vdd_load 0 inv_std
+Xld6 s6 l6 vdd_load 0 inv_std
+Xld7 s7 l7 vdd_load 0 inv_std
+
+.control
+tran 5p 12n
+meas tran tphl_s7 TRIG v(cin0) VAL=0.9 RISE=1 TARG v(s7) VAL=0.9 FALL=1
+meas tran tplh_s7 TRIG v(cin0) VAL=0.9 FALL=1 TARG v(s7) VAL=0.9 RISE=1
+let tpd_max = max(tphl_s7, tplh_s7)
+print tphl_s7 tplh_s7 tpd_max
+* Uncomment below only for interactive plotting:
+set curplottitle=Prapti_shah-2025112010-P2-Q4a-Delay
+plot v(cin0) v(s7)+2 v(cout1)+4
+.endc
+.end

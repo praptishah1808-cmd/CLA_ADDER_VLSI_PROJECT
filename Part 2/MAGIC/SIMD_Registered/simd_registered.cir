@@ -1,0 +1,1784 @@
+* Post-Layout Registered SIMD-Reconfigurable 8-bit CLA Adder (Part II)
+.include TSMC_180nm.txt
+.option scale=90n
+
+M1000 a_19288_n31# a_19255_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1001 a_17412_n62# a_17379_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1002 a_12995_n722# a_11303_n735# vdd vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=90u
+M1003 a_9513_n786# a_9416_n730# a_9501_n721# vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1004 a_5230_n721# a_183_n62# vdd vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=90u
+M1005 a_6984_n751# a_4471_n62# gnd Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1006 a_14118_n732# a_14071_n706# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1007 s4 a_17948_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1008 a_13564_n706# a_11303_n735# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1009 a_15681_n786# a_11907_n786# gnd Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1010 a_17612_n31# a_10063_n786# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1011 a_17379_n62# clk gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1012 a_4171_n31# a_4138_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1013 a_4674_n31# clk vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1014 a_9525_n786# a_9416_n730# a_9513_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1015 a_5080_n730# a_183_n62# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1016 a_13694_n708# a_11147_n786# a_13718_n784# Gnd CMOSN w=40 l=2
++  ad=0.2n pd=90u as=0.2n ps=50u
+M1017 a_15871_n730# a_13891_n789# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1018 a_4439_n31# clk a_4439_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1019 a_1255_n62# a_1223_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1020 a_4739_n62# a_4707_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1021 a_13384_n766# a_13335_n786# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1022 a_13335_n786# a_13155_n732# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1023 a_7203_n706# a_5242_n786# a_7215_n766# Gnd CMOSN w=30 l=2
++  ad=0.15n pd=70u as=0.15n ps=40u
+M1024 a_15046_n730# a_10655_n406# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1025 a_13489_n735# a_13452_n706# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1026 a_11646_n706# a_3667_n62# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1027 a_1155_n62# clk a_1155_n31# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1028 a_4639_n62# clk a_4639_n31# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1029 s7 a_18752_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1030 a_987_n62# a_955_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1031 a_14419_n735# a_14344_n705# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1032 a_14201_n784# a_11303_n735# gnd Gnd CMOSN w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=90u
+M1033 a_17915_n62# clk gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1034 a_14344_n705# a_11527_n786# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1035 a_15406_n721# a_11527_n786# vdd vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=90u
+M1036 a_9250_n721# a_4471_n62# a_9238_n786# vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1037 a_18183_n62# clk gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1038 a_386_n62# clk gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1039 a_6002_n786# a_5905_n730# a_5990_n721# vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1040 a_1223_n31# a_1190_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1041 a_4707_n31# a_4674_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1042 vdd a_6220_n730# a_6394_n721# vdd CMOSP w=40 l=2
++  ad=0.2n pd=90u as=0.2n ps=50u
+M1043 a_9901_n730# a_6382_n786# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1044 a_1491_n31# clk a_1491_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1045 a_7090_n756# a_7021_n735# a_7090_n722# vdd CMOSP w=40 l=2
++  ad=0.2n pd=90u as=0.2n ps=50u
+M1046 a_3667_n62# a_3635_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1047 a_14118_n732# a_14071_n706# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1048 a_13959_n706# a_12063_n735# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1049 a_1190_n31# clk vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1050 a_15256_n730# a_11527_n786# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1051 a_15418_n786# a_13032_n750# a_15406_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1052 a_7789_n708# a_4471_n62# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1053 vdd a_10985_n730# a_11159_n721# vdd CMOSP w=40 l=2
++  ad=0.2n pd=90u as=0.2n ps=50u
+M1054 a_1691_n62# clk a_1691_n31# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1055 a_3066_n62# clk gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1056 a_13452_n706# a_11683_n735# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1057 a_6014_n786# a_5905_n730# a_6002_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1058 a_1458_n31# a_1423_n62# a_1458_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1059 a_8603_n843# a_6538_n735# a_8639_n781# vdd CMOSP w=100 l=2
++  ad=0.5n pd=0.21m as=0.5n ps=0.11m
+M1060 a_16843_n31# clk vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1061 gnd a_8350_n735# a_8603_n843# Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=20u
+M1062 a_18216_n62# a_18183_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1063 a_419_n62# a_386_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1064 a_922_n62# clk gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1065 gnd a_13489_n735# a_13830_n809# Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=20u
+M1066 a_13120_n766# a_11527_n786# a_13108_n766# Gnd CMOSN w=30 l=2
++  ad=0.15n pd=40u as=0.15n ps=40u
+M1067 s0 a_16876_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1068 vdd a_11527_n786# a_14201_n708# vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1069 s1 a_17144_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1070 a_5622_n786# a_5525_n730# a_5610_n721# vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1071 a_18416_n31# a_15693_n786# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1072 a_619_n31# a2 vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1073 a_16808_n62# clk a_16808_n31# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1074 a_1726_n31# clk vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1075 a_17076_n62# clk a_17076_n31# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1076 a_7430_n740# a_5778_n735# vdd vdd CMOSP w=60 l=2
++  ad=0.3n pd=70u as=0.3n ps=0.13m
+M1077 a_13489_n735# a_13452_n706# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1078 a_3602_n62# clk gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1079 a_14419_n735# a_14344_n705# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1080 a_2262_n31# a_2227_n62# a_2262_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1081 a_2059_n62# a_2027_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1082 a_8054_n706# a_6382_n786# a_8054_n751# Gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1083 a_17144_n31# a_17111_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1084 a_15806_n730# a_12287_n786# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1085 a_5634_n786# a_5525_n730# a_5622_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1086 a_17412_n31# clk a_17412_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1087 s3 a_17680_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1088 a_7925_n809# a_7843_n735# a_7949_n760# vdd CMOSP w=80 l=2
++  ad=0.4n pd=0.17m as=0.4n ps=90u
+M1089 a_183_n62# a_151_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1090 a_5361_n706# a_183_n62# a_5361_n751# Gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1091 a_14508_n843# a_14419_n735# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1092 gnd a_12125_n730# a_12299_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1093 a_18719_n62# clk gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1094 a_14071_n706# a_12287_n786# a_14083_n766# Gnd CMOSN w=30 l=2
++  ad=0.15n pd=70u as=0.15n ps=40u
+M1095 a_6394_n721# a_3131_n62# a_6382_n786# vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1096 a_8166_n706# a_5778_n735# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1097 a_17612_n62# clk a_17612_n31# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1098 a_2027_n31# a_1994_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1099 a_17379_n31# a_17344_n62# a_17379_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1100 a_13223_n706# a_11527_n786# a_13223_n751# Gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1101 a_11515_n721# a_1523_n62# vdd vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=90u
+M1102 a_2295_n31# clk a_2295_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1103 a_4471_n62# a_4439_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1104 a_14508_n843# a_12443_n735# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1105 a_11919_n721# a_3935_n62# a_11907_n786# vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1106 vdd a_8676_n831# a_10618_n377# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1107 a_4103_n31# b7 vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1108 a_6501_n751# a_3131_n62# gnd Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1109 a_2495_n62# clk a_2495_n31# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1110 a_1691_n62# a6 gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1111 a_15596_n730# a_13384_n766# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1112 a_17647_n31# clk vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1113 a_15531_n730# a_11907_n786# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1114 a_11527_n786# a_3667_n62# a_11515_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1115 a_11365_n730# a_1523_n62# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1116 a_19020_n62# a_18987_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1117 a_13564_n766# a_11303_n735# gnd Gnd CMOSN w=30 l=2
++  ad=0.15n pd=40u as=0.15n ps=70u
+M1118 a_8091_n735# a_8054_n706# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1119 gnd a_11745_n730# a_11919_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1120 a_17915_n31# a_17880_n62# a_17915_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1121 a_9788_n786# a_9691_n730# a_9776_n721# vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1122 a_18183_n31# a_18148_n62# a_18183_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1123 a_5145_n730# a_2327_n62# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1124 a_7986_n789# a_7925_n809# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1125 a_386_n31# a_351_n62# a_386_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1126 a_1523_n62# a_1491_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1127 a_11266_n751# a_3399_n62# gnd Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1128 a_19220_n31# a_14581_n831# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1129 a_5398_n735# a_5361_n706# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1130 a_12287_n786# a_12190_n730# a_12275_n721# vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1131 a_2530_n31# clk vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1132 a_4406_n62# clk gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1133 vdd a_15806_n730# a_15980_n721# vdd CMOSP w=40 l=2
++  ad=0.2n pd=90u as=0.2n ps=50u
+M1134 a_7659_n706# a_6002_n786# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1135 a_2798_n31# a_2763_n62# a_2798_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1136 a_15956_n786# a_12287_n786# gnd Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1137 a_9800_n786# a_9691_n730# a_9788_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1138 a_2495_n62# b1 gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1139 a_3066_n31# a_3031_n62# a_3066_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1140 a_13260_n735# a_13223_n706# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1141 a_654_n31# clk vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1142 a_8054_n706# a_6158_n735# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1143 a_7430_n786# a_5778_n735# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1144 a_151_n31# a_118_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1145 a_10655_n406# a_10618_n377# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1146 a_12299_n786# a_12190_n730# a_12287_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1147 a_15143_n786# a_10655_n406# a_15131_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1148 a_922_n31# a_887_n62# a_922_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1149 a_18216_n31# clk a_18216_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1150 a_10985_n730# a_1255_n62# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1151 a_419_n31# clk a_419_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1152 a_719_n62# a_687_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1153 s6 a_18484_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1154 a_14532_n781# a_14118_n732# a_14520_n781# vdd CMOSP w=100 l=2
++  ad=0.5n pd=0.11m as=0.5n ps=0.11m
+M1155 a_8439_n705# a_4471_n62# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1156 a_7250_n732# a_7203_n706# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1157 a_18416_n62# clk a_18416_n31# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1158 a_15681_n721# a_11907_n786# vdd vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=90u
+M1159 a_7706_n732# a_7659_n706# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1160 a_619_n62# clk a_619_n31# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1161 a_3334_n31# clk vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1162 a_11050_n730# a_3399_n62# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1163 vdd a_1791_n62# a_12026_n706# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1164 a_3099_n31# clk a_3099_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1165 a_3602_n31# a_3567_n62# a_3602_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1166 a_13223_n706# a_11303_n735# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1167 a_8439_n705# a_6382_n786# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1168 a_8091_n735# a_8054_n706# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1169 a_9525_n721# a_7127_n750# a_9513_n786# vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1170 a_6984_n706# a_5242_n786# a_6984_n751# Gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1171 a_7127_n750# a_7090_n756# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1172 vdd a_11527_n786# a_13564_n706# vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1173 a_7986_n789# a_7925_n809# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1174 a_3299_n62# clk a_3299_n31# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1175 s2 a_17412_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1176 a_19020_n31# clk a_19020_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1177 a_5398_n735# a_5361_n706# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1178 a_18451_n31# clk vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1179 a_5905_n730# a_2863_n62# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1180 gnd a_9351_n730# a_9525_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1181 a_19220_n62# clk a_19220_n31# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1182 a_18719_n31# a_18684_n62# a_18719_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1183 a_5080_n730# a_183_n62# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1184 a_15871_n730# a_13891_n789# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1185 a_13842_n760# a_13489_n735# a_13830_n760# vdd CMOSP w=80 l=2
++  ad=0.4n pd=90u as=0.4n ps=90u
+M1186 a_13260_n735# a_13223_n706# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1187 a_2327_n62# a_2295_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1188 a_7789_n784# a_4471_n62# gnd Gnd CMOSN w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=90u
+M1189 a_4203_n62# a_4171_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1190 vdd a_1523_n62# a_11646_n706# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1191 a_16876_n62# a_16843_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1192 vdd a_6382_n786# a_8296_n708# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1193 a_4103_n62# clk a_4103_n31# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1194 a_7250_n732# a_7203_n706# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1195 vdd a_11907_n786# a_14344_n705# vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1196 a_3299_n62# b4 gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1197 a_14344_n799# a_10655_n406# gnd Gnd CMOSN w=50 l=2
++  ad=0.25n pd=60u as=0.25n ps=0.11m
+M1198 a_15418_n786# a_15321_n730# a_15406_n721# vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1199 a_12063_n735# a_12026_n706# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1200 a_12889_n751# a_10655_n406# gnd Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1201 a_19255_n31# clk vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1202 a_6014_n721# a_2863_n62# a_6002_n786# vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1203 a_7706_n732# a_7659_n706# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1204 a_14213_n784# a_11527_n786# a_14201_n784# Gnd CMOSN w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1205 a_18952_n62# a_8676_n831# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1206 a_6220_n730# a_987_n62# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1207 cout1 a_19288_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1208 a_1759_n62# a_1726_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1209 a_8166_n766# a_5778_n735# gnd Gnd CMOSN w=30 l=2
++  ad=0.15n pd=40u as=0.15n ps=70u
+M1210 a_14344_n705# a_12287_n786# a_14380_n799# Gnd CMOSN w=50 l=2
++  ad=0.25n pd=0.11m as=0.25n ps=60u
+M1211 vdd a_12287_n786# a_13959_n706# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1212 a_7127_n750# a_7090_n756# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1213 a_15256_n730# a_11527_n786# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1214 a_15430_n786# a_15321_n730# a_15418_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1215 vdd a_6002_n786# a_7789_n708# vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1216 a_4138_n31# clk vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1217 a_6121_n751# a_2863_n62# gnd Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1218 vdd a_11907_n786# a_13452_n706# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1219 gnd a_5840_n730# a_6014_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1220 a_1959_n31# a7 vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1221 a_8603_n843# a_8213_n732# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=20u
+M1222 a_3835_n62# b6 gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1223 a_4406_n31# a_4371_n62# a_4406_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1224 a_13830_n809# a_13611_n732# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=20u
+M1225 a_7090_n756# a_5398_n735# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1226 a_6984_n706# a_4471_n62# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1227 a_14201_n708# a_11907_n786# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1228 a_11683_n735# a_11646_n706# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1229 s5 a_18216_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1230 a_5634_n721# a_2595_n62# a_5622_n786# vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1231 a_451_n62# a_419_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1232 a_10063_n786# a_7986_n789# a_10051_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1233 a_2563_n62# a_2530_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1234 a_5840_n730# a_719_n62# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1235 vdd a_12125_n730# a_12299_n721# vdd CMOSP w=40 l=2
++  ad=0.2n pd=90u as=0.2n ps=50u
+M1236 a_12995_n756# a_12926_n735# a_12995_n722# vdd CMOSP w=40 l=2
++  ad=0.2n pd=90u as=0.2n ps=50u
+M1237 a_12063_n735# a_12026_n706# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1238 a_5242_n786# a_2327_n62# a_5230_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1239 a_2763_n31# b2 vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1240 a_5741_n751# a_2595_n62# gnd Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1241 a_15806_n730# a_12287_n786# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1242 a_3131_n62# a_3099_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1243 a_13996_n735# a_13959_n706# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1244 gnd a_5460_n730# a_5634_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1245 a_7659_n706# a_6002_n786# a_7671_n766# Gnd CMOSN w=30 l=2
++  ad=0.15n pd=70u as=0.15n ps=40u
+M1246 a_17680_n62# a_17647_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1247 gnd a_14255_n735# a_14508_n843# Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=20u
+M1248 cout0 a_19020_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1249 vdd a_6002_n786# a_8166_n706# vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1250 a_6370_n786# a_987_n62# gnd Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1251 a_17880_n31# a_15143_n786# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1252 a_11527_n786# a_11430_n730# a_11515_n721# vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1253 a_8603_n781# a_8514_n735# vdd vdd CMOSP w=100 l=2
++  ad=0.5n pd=0.11m as=0.5n ps=0.21m
+M1254 vdd a_11745_n730# a_11919_n721# vdd CMOSP w=40 l=2
++  ad=0.2n pd=90u as=0.2n ps=50u
+M1255 a_7547_n751# a_5778_n735# gnd Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1256 a_11683_n735# a_11646_n706# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1257 gnd a_9076_n730# a_9250_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1258 a_15596_n730# a_13384_n766# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1259 a_11135_n786# a_1255_n62# gnd Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1260 a_18484_n62# a_18451_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1261 a_7021_n735# a_6984_n706# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1262 a_687_n62# a_654_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1263 a_1155_n62# a4 gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1264 a_4639_n62# simd_mode gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1265 a_6501_n706# a_987_n62# a_6501_n751# Gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1266 a_11539_n786# a_11430_n730# a_11527_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1267 a_11365_n730# a_1523_n62# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1268 a_16876_n31# clk a_16876_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1269 a_13576_n766# a_11527_n786# a_13564_n766# Gnd CMOSN w=30 l=2
++  ad=0.15n pd=40u as=0.15n ps=40u
+M1270 a_15956_n721# a_12287_n786# vdd vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=90u
+M1271 a_9800_n721# a_7479_n766# a_9788_n786# vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1272 a_18684_n31# a_15968_n786# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1273 a_887_n31# a3 vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1274 a_11266_n706# a_1255_n62# a_11266_n751# Gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1275 a_5990_n786# a_719_n62# gnd Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1276 a_1491_n31# a_1458_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1277 a_1994_n31# clk vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1278 a_13996_n735# a_13959_n706# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1279 a_12299_n721# a_4203_n62# a_12287_n786# vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1280 a_3367_n62# a_3334_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1281 a_15143_n786# a_15046_n730# a_15131_n721# vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1282 a_14071_n706# a_11683_n735# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1283 a_1759_n31# clk a_1759_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1284 a_15968_n786# a_13891_n789# a_15956_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1285 a_14255_n735# a_14201_n708# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1286 a_3567_n31# b5 vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1287 a_1959_n62# clk a_1959_n31# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1288 a_17680_n31# clk a_17680_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1289 a_9141_n730# a_4471_n62# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1290 vdd a_6382_n786# a_8054_n706# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1291 gnd a_9626_n730# a_9800_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1292 a_15155_n786# a_15046_n730# a_15143_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1293 a_10985_n730# a_1255_n62# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1294 a_18987_n62# clk gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1295 a_14544_n781# a_13996_n735# a_14532_n781# vdd CMOSP w=100 l=2
++  ad=0.5n pd=0.11m as=0.5n ps=0.11m
+M1296 vdd a_5242_n786# a_8439_n705# vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1297 a_12406_n751# a_4203_n62# gnd Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1298 a_17880_n62# clk a_17880_n31# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1299 vdd a_183_n62# a_5361_n706# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1300 a_2295_n31# a_2262_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1301 a_17111_n31# clk vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1302 a_3903_n62# a_3870_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1303 a_6538_n735# a_6501_n706# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1304 a_16808_n62# a_9238_n786# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1305 a_11050_n730# a_3399_n62# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1306 a_2563_n31# clk a_2563_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1307 a_7021_n735# a_6984_n706# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1308 a_13891_n789# a_13830_n809# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1309 a_83_n31# a0 vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1310 a_2863_n62# a_2831_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1311 a_17076_n62# a_9513_n786# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1312 vdd a_11527_n786# a_13223_n706# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1313 vdd a_9351_n730# a_9525_n721# vdd CMOSP w=40 l=2
++  ad=0.2n pd=90u as=0.2n ps=50u
+M1314 a_3870_n62# clk gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1315 a_8463_n799# a_5622_n786# a_8451_n799# Gnd CMOSN w=50 l=2
++  ad=0.25n pd=60u as=0.25n ps=60u
+M1316 a_2763_n62# clk a_2763_n31# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1317 a_13564_n706# a_11907_n786# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1318 a_11303_n735# a_11266_n706# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1319 a_8296_n708# a_6382_n786# a_8320_n784# Gnd CMOSN w=40 l=2
++  ad=0.2n pd=90u as=0.2n ps=50u
+M1320 a_6501_n706# a_3131_n62# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1321 a_13108_n706# a_11147_n786# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1322 a_19288_n62# a_19255_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1323 a_7925_n809# a_6158_n735# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1324 a_5905_n730# a_2863_n62# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1325 a_15705_n786# a_15596_n730# a_15693_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1326 s4 a_17948_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1327 a_118_n31# clk vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1328 a_17612_n62# a_10063_n786# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1329 a_14255_n735# a_14201_n708# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1330 a_13854_n760# a_13611_n732# a_13842_n760# vdd CMOSP w=80 l=2
++  ad=0.4n pd=90u as=0.4n ps=90u
+M1331 a_7801_n784# a_6002_n786# a_7789_n784# Gnd CMOSN w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1332 a_2798_n31# clk vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1333 a_11266_n706# a_3399_n62# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1334 a_4674_n62# clk gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1335 a_4171_n62# a_4138_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1336 a_13611_n732# a_13564_n706# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1337 a_12995_n756# a_11303_n735# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1338 a_17948_n31# a_17915_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1339 a_6538_n735# a_6501_n706# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1340 a_14356_n799# a_11147_n786# a_14344_n799# Gnd CMOSN w=50 l=2
++  ad=0.25n pd=60u as=0.25n ps=60u
+M1341 a_15430_n721# a_13032_n750# a_15418_n786# vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1342 a_4371_n31# cin0 vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1343 vdd a_5840_n730# a_6014_n721# vdd CMOSP w=40 l=2
++  ad=0.2n pd=90u as=0.2n ps=50u
+M1344 a_12889_n706# a_11147_n786# a_12889_n751# Gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1345 a_18484_n31# clk a_18484_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1346 a_6285_n730# a_3131_n62# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1347 a_13891_n789# a_13830_n809# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1348 a_14225_n784# a_11907_n786# a_14213_n784# Gnd CMOSN w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1349 a_687_n31# clk a_687_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1350 a_987_n62# a_955_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1351 s7 a_18752_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1352 a_6220_n730# a_987_n62# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1353 a_8178_n766# a_6002_n786# a_8166_n766# Gnd CMOSN w=30 l=2
++  ad=0.15n pd=40u as=0.15n ps=40u
+M1354 a_2831_n31# a_2798_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1355 a_18684_n62# clk a_18684_n31# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1356 a_887_n62# clk a_887_n31# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1357 a_3099_n31# a_3066_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1358 a_1223_n62# a_1190_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1359 a_4707_n62# a_4674_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1360 a_10618_n422# a_10580_n404# gnd Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1361 a_11810_n730# a_3935_n62# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1362 a_11303_n735# a_11266_n706# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1363 a_7318_n751# a_5398_n735# gnd Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1364 a_10063_n786# a_9966_n730# a_10051_n721# vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1365 a_1791_n62# a_1759_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1366 a_3367_n31# clk a_3367_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1367 a_3870_n31# a_3835_n62# a_3870_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1368 a_18752_n31# a_18719_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1369 a_3667_n62# a_3635_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1370 gnd a_8091_n735# a_8603_n843# Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=20u
+M1371 a_7789_n708# a_5622_n786# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1372 a_955_n31# a_922_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1373 a_1423_n31# a5 vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1374 gnd a_13748_n735# a_13830_n809# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1375 a_1190_n62# clk gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1376 a_3567_n62# clk a_3567_n31# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1377 a_5242_n786# a_5145_n730# a_5230_n721# vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1378 vdd a_5242_n786# a_6984_n706# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1379 vdd a_12287_n786# a_14201_n708# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1380 vdd a_5460_n730# a_5634_n721# vdd CMOSP w=40 l=2
++  ad=0.2n pd=90u as=0.2n ps=50u
+M1381 a_16843_n62# clk gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1382 gnd a_7021_n735# a_7090_n756# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1383 a_15693_n786# a_13384_n766# a_15681_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1384 a_10075_n786# a_9966_n730# a_10063_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1385 a_5610_n786# a_451_n62# gnd Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1386 a_5840_n730# a_719_n62# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1387 a_13611_n732# a_13564_n706# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1388 a_3635_n31# a_3602_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1389 a_18987_n31# a_18952_n62# a_18987_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1390 a_2595_n62# a_2563_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1391 a_3903_n31# clk a_3903_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1392 a_5254_n786# a_5145_n730# a_5242_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1393 a_4171_n31# clk a_4171_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1394 a_18416_n62# a_15693_n786# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1395 a_6370_n721# a_987_n62# vdd vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=90u
+M1396 a_14071_n766# a_11683_n735# gnd Gnd CMOSN w=30 l=2
++  ad=0.15n pd=40u as=0.15n ps=70u
+M1397 a_12926_n735# a_12889_n706# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1398 a_619_n62# a2 gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1399 a_1726_n62# clk gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1400 a_83_n62# clk a_83_n31# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1401 a_4371_n62# clk a_4371_n31# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1402 vdd a_11907_n786# a_13694_n708# vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1403 a_7479_n766# a_7430_n786# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1404 a_17144_n62# a_17111_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1405 vdd a_9076_n730# a_9250_n721# vdd CMOSP w=40 l=2
++  ad=0.2n pd=90u as=0.2n ps=50u
+M1406 a_8166_n706# a_6382_n786# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1407 a_9226_n786# a_5242_n786# gnd Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1408 a_12889_n706# a_10655_n406# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1409 a_11135_n721# a_1255_n62# vdd vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=90u
+M1410 a_19288_n31# clk a_19288_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1411 a_11539_n721# a_3667_n62# a_11527_n786# vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1412 a_8615_n781# a_8350_n735# a_8603_n781# vdd CMOSP w=100 l=2
++  ad=0.5n pd=0.11m as=0.5n ps=0.11m
+M1413 a_17344_n31# a_9788_n786# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1414 a_7547_n706# a_6002_n786# a_7547_n751# Gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1415 a_2027_n62# a_1994_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1416 a_9416_n730# a_7127_n750# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1417 a_5990_n721# a_719_n62# vdd vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=90u
+M1418 a_11147_n786# a_3399_n62# a_11135_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1419 a_4674_n31# a_4639_n62# a_4674_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1420 a_6121_n706# a_2863_n62# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1421 a_4471_n62# a_4439_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1422 gnd a_11365_n730# a_11539_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1423 a_2227_n31# b0 vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1424 a_13564_n706# a_11907_n786# a_13576_n766# Gnd CMOSN w=30 l=2
++  ad=0.15n pd=70u as=0.15n ps=40u
+M1425 a_4103_n62# b7 gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1426 a_15968_n786# a_15871_n730# a_15956_n721# vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1427 a_7659_n706# a_5398_n735# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1428 a_13108_n706# a_11147_n786# a_13120_n766# Gnd CMOSN w=30 l=2
++  ad=0.15n pd=70u as=0.15n ps=40u
+M1429 a_7203_n706# a_4471_n62# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1430 a_12926_n735# a_12889_n706# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1431 a_17647_n62# clk gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1432 a_15155_n721# a_10655_n406# a_15143_n786# vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1433 vdd a_9626_n730# a_9800_n721# vdd CMOSP w=40 l=2
++  ad=0.2n pd=90u as=0.2n ps=50u
+M1434 a_7843_n735# a_7789_n708# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1435 a_4439_n31# a_4406_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1436 a_7442_n740# a_7355_n735# a_7430_n740# vdd CMOSP w=60 l=2
++  ad=0.3n pd=70u as=0.3n ps=70u
+M1437 a_7925_n760# a_6158_n735# vdd vdd CMOSP w=80 l=2
++  ad=0.4n pd=90u as=0.4n ps=0.17m
+M1438 a_14508_n781# a_14419_n735# vdd vdd CMOSP w=100 l=2
++  ad=0.5n pd=0.11m as=0.5n ps=0.21m
+M1439 a_15980_n786# a_15871_n730# a_15968_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1440 a_1223_n31# clk a_1223_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1441 a_1523_n62# a_1491_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1442 a_4707_n31# clk a_4707_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1443 a_7479_n766# a_7430_n786# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1444 a_3399_n62# a_3367_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1445 a_19220_n62# a_14581_n831# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1446 a_2530_n62# clk gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1447 a_5741_n706# a_2595_n62# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1448 a_9141_n730# a_4471_n62# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1449 a_13694_n708# a_10655_n406# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1450 a_1423_n62# clk a_1423_n31# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1451 gnd a_14981_n730# a_15155_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1452 a_14508_n843# a_12443_n735# a_14544_n781# vdd CMOSP w=100 l=2
++  ad=0.5n pd=0.21m as=0.5n ps=0.11m
+M1453 a_12406_n706# a_2059_n62# a_12406_n751# Gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1454 a_151_n62# a_118_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1455 a_654_n62# clk gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1456 a_16843_n31# a_16808_n62# a_16843_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1457 a_3935_n62# a_3903_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1458 a_351_n31# a1 vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1459 a_18148_n31# a_15418_n786# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1460 a_15705_n721# a_13384_n766# a_15693_n786# vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1461 a_8475_n799# a_6002_n786# a_8463_n799# Gnd CMOSN w=50 l=2
++  ad=0.25n pd=60u as=0.25n ps=60u
+M1462 a_9351_n730# a_5622_n786# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1463 a_1458_n31# clk vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1464 a_14981_n730# a_11147_n786# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1465 a_3334_n62# clk gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1466 a_7547_n706# a_5778_n735# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1467 a_13335_n740# a_11683_n735# vdd vdd CMOSP w=60 l=2
++  ad=0.3n pd=70u as=0.3n ps=0.13m
+M1468 a_1726_n31# a_1691_n62# a_1726_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1469 a_7843_n735# a_7789_n708# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1470 a_5525_n730# a_2595_n62# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1471 gnd a_7584_n735# a_7925_n809# Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=20u
+M1472 a_3031_n31# b3 vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1473 vdd a_987_n62# a_6501_n706# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1474 gnd a_15531_n730# a_15705_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1475 a_17144_n31# clk a_17144_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1476 s2 a_17412_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1477 vdd a_5622_n786# a_8296_n708# vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1478 a_13830_n809# a_13748_n735# a_13854_n760# vdd CMOSP w=80 l=2
++  ad=0.4n pd=0.17m as=0.4n ps=90u
+M1479 a_8676_n831# a_8603_n843# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1480 a_18451_n62# clk gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1481 vdd a_1255_n62# a_11266_n706# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1482 a_17344_n62# clk a_17344_n31# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1483 a_2262_n31# clk vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1484 a_7813_n784# a_5622_n786# a_7801_n784# Gnd CMOSN w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1485 a_2027_n31# clk a_2027_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1486 a_2530_n31# a_2495_n62# a_2530_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1487 a_17412_n31# a_17379_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1488 a_2327_n62# a_2295_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1489 a_14368_n799# a_11527_n786# a_14356_n799# Gnd CMOSN w=50 l=2
++  ad=0.25n pd=60u as=0.25n ps=60u
+M1490 a_6285_n730# a_3131_n62# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1491 gnd a_7355_n735# a_7430_n786# Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=20u
+M1492 a_14201_n708# a_12287_n786# a_14225_n784# Gnd CMOSN w=40 l=2
++  ad=0.2n pd=90u as=0.2n ps=50u
+M1493 a_2227_n62# clk a_2227_n31# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1494 a_151_n31# clk a_151_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1495 a_8166_n706# a_6382_n786# a_8178_n766# Gnd CMOSN w=30 l=2
++  ad=0.15n pd=70u as=0.15n ps=40u
+M1496 a_17379_n31# clk vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1497 a_13830_n809# a_12063_n735# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1498 a_19255_n62# clk gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1499 a_10618_n377# a_8676_n831# a_10618_n422# Gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1500 a_12406_n706# a_4203_n62# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1501 a_11810_n730# a_3935_n62# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1502 a_17647_n31# a_17612_n62# a_17647_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1503 a_10075_n721# a_7986_n789# a_10063_n786# vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1504 a_351_n62# clk a_351_n31# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1505 a_5610_n721# a_451_n62# vdd vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=90u
+M1506 a_7318_n706# a_5622_n786# a_7318_n751# Gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1507 a_15693_n786# a_15596_n730# a_15681_n721# vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1508 a_9501_n786# a_5622_n786# gnd Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1509 a_1255_n62# a_1223_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1510 a_8603_n843# a_6538_n735# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1511 vdd a_5242_n786# a_7789_n708# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1512 a_4739_n62# a_4707_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1513 a_5254_n721# a_2327_n62# a_5242_n786# vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1514 a_4138_n62# clk gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1515 a_8676_n831# a_8603_n843# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1516 a_13706_n784# a_11907_n786# a_13694_n784# Gnd CMOSN w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1517 a_9691_n730# a_7479_n766# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1518 a_3031_n62# clk a_3031_n31# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1519 a_1959_n62# a7 gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1520 a_5460_n730# a_451_n62# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1521 gnd a_9901_n730# a_10075_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1522 a_17915_n31# clk vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1523 a_8296_n708# a_5398_n735# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1524 a_7659_n766# a_5398_n735# gnd Gnd CMOSN w=30 l=2
++  ad=0.15n pd=40u as=0.15n ps=70u
+M1525 a_18183_n31# clk vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1526 a_386_n31# clk vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1527 a_7203_n766# a_4471_n62# gnd Gnd CMOSN w=30 l=2
++  ad=0.15n pd=40u as=0.15n ps=70u
+M1528 a_13335_n786# a_11683_n735# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1529 a_12190_n730# a_4203_n62# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1530 a_18451_n31# a_18416_n62# a_18451_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1531 a_654_n31# a_619_n62# a_654_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1532 s5 a_18216_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1533 a_5361_n751# a_2327_n62# gnd Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1534 gnd a_5080_n730# a_5254_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1535 a_451_n62# a_419_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1536 a_14344_n705# a_10655_n406# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1537 a_9226_n721# a_5242_n786# vdd vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=90u
+M1538 a_10580_n404# a_4739_n62# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1539 a_13155_n732# a_13108_n706# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1540 a_18148_n62# clk a_18148_n31# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1541 a_3066_n31# clk vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1542 a_13694_n708# a_11527_n786# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1543 a_2763_n62# b2 gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1544 a_3334_n31# a_3299_n62# a_3334_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1545 a_3131_n62# a_3099_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1546 a_14344_n705# a_12287_n786# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1547 a_922_n31# clk vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1548 a_18216_n31# a_18183_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1549 a_419_n31# a_386_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1550 a_9238_n786# a_4471_n62# a_9226_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1551 vdd a_11147_n786# a_12889_n706# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1552 a_11147_n786# a_11050_n730# a_11135_n721# vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1553 a_9076_n730# a_5242_n786# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1554 s0 a_16876_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1555 a_13032_n750# a_12995_n756# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1556 s1 a_17144_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1557 vdd a_11365_n730# a_11539_n721# vdd CMOSP w=40 l=2
++  ad=0.2n pd=90u as=0.2n ps=50u
+M1558 a_8627_n781# a_8213_n732# a_8615_n781# vdd CMOSP w=100 l=2
++  ad=0.5n pd=0.11m as=0.5n ps=0.11m
+M1559 cout0 a_19020_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1560 gnd a_12926_n735# a_12995_n756# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1561 a_9416_n730# a_7127_n750# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1562 a_3602_n31# clk vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1563 a_17880_n62# a_15143_n786# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1564 gnd a_15256_n730# a_15430_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1565 a_6121_n706# a_719_n62# a_6121_n751# Gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1566 a_11159_n786# a_11050_n730# a_11147_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1567 a_7318_n706# a_5398_n735# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1568 a_2059_n62# a_2027_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1569 a_13694_n784# a_10655_n406# gnd Gnd CMOSN w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=90u
+M1570 a_15980_n721# a_13891_n789# a_15968_n786# vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1571 vdd a_5622_n786# a_7659_n706# vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1572 s3 a_17680_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1573 vdd a_5622_n786# a_7203_n706# vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1574 a_183_n62# a_151_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1575 a_13155_n732# a_13108_n706# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1576 a_18719_n31# clk vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1577 vdd a_14981_n730# a_15155_n721# vdd CMOSP w=40 l=2
++  ad=0.2n pd=90u as=0.2n ps=50u
+M1578 a_15131_n786# a_11147_n786# gnd Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1579 a_9626_n730# a_6002_n786# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1580 a_7430_n786# a_7250_n732# a_7442_n740# vdd CMOSP w=60 l=2
++  ad=0.3n pd=0.13m as=0.3n ps=70u
+M1581 a_7937_n760# a_7584_n735# a_7925_n760# vdd CMOSP w=80 l=2
++  ad=0.4n pd=90u as=0.4n ps=90u
+M1582 a_18684_n62# a_15968_n786# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1583 a_19255_n31# a_19220_n62# a_19255_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1584 a_14520_n781# a_14255_n735# a_14508_n781# vdd CMOSP w=100 l=2
++  ad=0.5n pd=0.11m as=0.5n ps=0.11m
+M1585 a_887_n62# a3 gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1586 a_12125_n730# a_2059_n62# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1587 a_1491_n62# a_1458_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1588 a_1994_n62# clk gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1589 a_5741_n706# a_451_n62# a_5741_n751# Gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1590 a_15321_n730# a_13032_n750# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1591 a_13032_n750# a_12995_n756# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1592 a_12026_n751# a_3935_n62# gnd Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1593 a_1691_n31# a6 vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1594 a_6158_n735# a_6121_n706# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1595 a_8439_n799# a_4471_n62# gnd Gnd CMOSN w=50 l=2
++  ad=0.25n pd=60u as=0.25n ps=0.11m
+M1596 a_3567_n62# b5 gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1597 a_4138_n31# a_4103_n62# a_4138_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1598 a_14508_n843# a_14118_n732# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=20u
+M1599 a_19020_n31# a_18987_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1600 a_8308_n784# a_5622_n786# a_8296_n784# Gnd CMOSN w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1601 a_6382_n786# a_3131_n62# a_6370_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1602 a_13108_n706# a_10655_n406# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1603 vdd a_15531_n730# a_15705_n721# vdd CMOSP w=40 l=2
++  ad=0.2n pd=90u as=0.2n ps=50u
+M1604 a_13748_n735# a_13694_n708# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1605 a_8439_n705# a_6382_n786# a_8475_n799# Gnd CMOSN w=50 l=2
++  ad=0.25n pd=0.11m as=0.25n ps=60u
+M1606 a_2295_n62# a_2262_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1607 a_17111_n62# clk gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1608 a_14981_n730# a_11147_n786# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1609 a_9351_n730# a_5622_n786# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1610 a_13347_n740# a_13260_n735# a_13335_n740# vdd CMOSP w=60 l=2
++  ad=0.3n pd=70u as=0.3n ps=70u
+M1611 vdd a_6002_n786# a_7547_n706# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1612 a_11907_n786# a_3935_n62# a_11895_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1613 a_11745_n730# a_1791_n62# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1614 a_4406_n31# clk vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1615 a_13830_n760# a_12063_n735# vdd vdd CMOSP w=80 l=2
++  ad=0.4n pd=90u as=0.4n ps=0.17m
+M1616 a_83_n62# a0 gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1617 a_2495_n31# b1 vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1618 a_1190_n31# a_1155_n62# a_1190_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1619 a_5525_n730# a_2595_n62# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1620 a_7925_n809# a_7706_n732# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=20u
+M1621 a_11646_n751# a_3667_n62# gnd Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1622 a_8213_n732# a_8166_n706# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1623 a_5778_n735# a_5741_n706# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1624 a_8296_n708# a_6002_n786# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1625 s6 a_18484_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1626 a_9776_n786# a_6002_n786# gnd Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1627 a_719_n62# a_687_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1628 vdd a_11907_n786# a_14071_n706# vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1629 a_118_n62# clk gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1630 a_12275_n786# a_2059_n62# gnd Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1631 a_6158_n735# a_6121_n706# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1632 a_7789_n708# a_5242_n786# a_7813_n784# Gnd CMOSN w=40 l=2
++  ad=0.2n pd=90u as=0.2n ps=50u
+M1633 a_9966_n730# a_7986_n789# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1634 a_13959_n751# a_12063_n735# gnd Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1635 a_2798_n62# clk gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1636 a_14380_n799# a_11907_n786# a_14368_n799# Gnd CMOSN w=50 l=2
++  ad=0.25n pd=60u as=0.25n ps=60u
+M1637 a_13452_n751# a_11683_n735# gnd Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1638 a_7430_n786# a_7250_n732# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1639 a_7584_n735# a_7547_n706# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1640 a_9501_n721# a_5622_n786# vdd vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=90u
+M1641 a_17948_n62# a_17915_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1642 a_13748_n735# a_13694_n708# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1643 a_8514_n735# a_8439_n705# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1644 a_8296_n784# a_5398_n735# gnd Gnd CMOSN w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=90u
+M1645 a_8439_n705# a_5622_n786# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1646 a_4371_n62# cin0 gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1647 a_11430_n730# a_3667_n62# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1648 vdd a_2059_n62# a_12406_n706# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1649 vdd a_9901_n730# a_10075_n721# vdd CMOSP w=40 l=2
++  ad=0.2n pd=90u as=0.2n ps=50u
+M1650 a_14581_n831# a_14508_n843# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1651 a_10051_n786# a_6382_n786# gnd Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1652 a_17111_n31# a_17076_n62# a_17111_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1653 a_2831_n62# a_2798_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1654 a_11895_n786# a_1791_n62# gnd Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1655 a_8213_n732# a_8166_n706# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1656 a_4203_n62# a_4171_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1657 a_5778_n735# a_5741_n706# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1658 a_3099_n62# a_3066_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1659 vdd a_5080_n730# a_5254_n721# vdd CMOSP w=40 l=2
++  ad=0.2n pd=90u as=0.2n ps=50u
+M1660 a_9513_n786# a_7127_n750# a_9501_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1661 a_16876_n31# a_16843_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1662 a_1791_n62# a_1759_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1663 a_13718_n784# a_11527_n786# a_13706_n784# Gnd CMOSN w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1664 a_9691_n730# a_7479_n766# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1665 a_5230_n786# a_183_n62# gnd Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1666 a_18752_n62# a_18719_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1667 a_5460_n730# a_451_n62# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1668 a_3299_n31# b4 vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1669 a_955_n62# a_922_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1670 a_1423_n62# a5 gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1671 a_1994_n31# a_1959_n62# a_1994_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1672 a_7671_n766# a_5622_n786# a_7659_n766# Gnd CMOSN w=30 l=2
++  ad=0.15n pd=40u as=0.15n ps=40u
+M1673 gnd a_13260_n735# a_13335_n786# Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=20u
+M1674 a_7215_n766# a_5622_n786# a_7203_n766# Gnd CMOSN w=30 l=2
++  ad=0.15n pd=40u as=0.15n ps=40u
+M1675 a_15046_n730# a_10655_n406# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1676 a_12190_n730# a_4203_n62# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1677 a_18952_n31# a_8676_n831# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1678 cout1 a_19288_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1679 vdd a_11147_n786# a_14344_n705# vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1680 a_1759_n31# a_1726_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1681 a_10580_n404# a_4739_n62# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1682 a_7090_n722# a_5398_n735# vdd vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=90u
+M1683 a_9238_n786# a_9141_n730# a_9226_n721# vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1684 a_3635_n62# a_3602_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1685 a_12443_n735# a_12406_n706# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1686 a_7584_n735# a_7547_n706# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1687 a_9901_n730# a_6382_n786# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1688 a_8514_n735# a_8439_n705# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1689 a_8350_n735# a_8296_n708# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1690 a_2595_n62# a_2563_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1691 vdd a_11147_n786# a_13694_n708# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1692 a_3835_n31# b6 vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1693 vdd a_15256_n730# a_15430_n721# vdd CMOSP w=40 l=2
++  ad=0.2n pd=90u as=0.2n ps=50u
+M1694 a_15406_n786# a_11527_n786# gnd Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1695 a_9250_n786# a_9141_n730# a_9238_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1696 a_11159_n721# a_3399_n62# a_11147_n786# vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1697 a_9076_n730# a_5242_n786# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1698 a_14581_n831# a_14508_n843# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1699 a_6002_n786# a_2863_n62# a_5990_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1700 a_8639_n781# a_8091_n735# a_8627_n781# vdd CMOSP w=100 l=2
++  ad=0.5n pd=0.11m as=0.5n ps=0.11m
+M1701 a_8603_n843# a_8514_n735# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1702 a_14201_n708# a_11303_n735# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1703 gnd a_6220_n730# a_6394_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1704 a_2563_n31# a_2530_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1705 a_13108_n766# a_10655_n406# gnd Gnd CMOSN w=30 l=2
++  ad=0.15n pd=40u as=0.15n ps=70u
+M1706 a_2831_n31# clk a_2831_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1707 gnd a_10985_n730# a_11159_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1708 a_17344_n62# a_9788_n786# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1709 vdd a_5622_n786# a_7318_n706# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1710 a_118_n31# a_83_n62# a_118_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1711 a_15131_n721# a_11147_n786# vdd vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=90u
+M1712 a_7203_n706# a_5242_n786# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1713 a_17680_n31# a_17647_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1714 a_8054_n751# a_6158_n735# gnd Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1715 a_2227_n62# b0 gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1716 a_12443_n735# a_12406_n706# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1717 a_9626_n730# a_6002_n786# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1718 a_5622_n786# a_2595_n62# a_5610_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1719 a_17948_n31# clk a_17948_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1720 a_8350_n735# a_8296_n708# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1721 a_7949_n760# a_7706_n732# a_7937_n760# vdd CMOSP w=80 l=2
++  ad=0.4n pd=90u as=0.4n ps=90u
+M1722 a_12125_n730# a_2059_n62# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1723 a_5361_n706# a_2327_n62# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1724 a_14083_n766# a_11907_n786# a_14071_n766# Gnd CMOSN w=30 l=2
++  ad=0.15n pd=40u as=0.15n ps=40u
+M1725 a_6382_n786# a_6285_n730# a_6370_n721# vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1726 a_15321_n730# a_13032_n750# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1727 a_4439_n62# a_4406_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1728 a_12026_n706# a_1791_n62# a_12026_n751# Gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1729 a_13223_n751# a_11303_n735# gnd Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1730 a_3399_n62# a_3367_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1731 a_8451_n799# a_5242_n786# a_8439_n799# Gnd CMOSN w=50 l=2
++  ad=0.25n pd=60u as=0.25n ps=60u
+M1732 a_18484_n31# a_18451_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1733 a_7355_n735# a_7318_n706# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1734 gnd a_13996_n735# a_14508_n843# Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=20u
+M1735 a_11907_n786# a_11810_n730# a_11895_n721# vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1736 a_687_n31# a_654_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1737 a_1155_n31# a4 vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1738 a_4639_n31# simd_mode vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1739 a_10618_n377# a_10580_n404# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1740 a_8320_n784# a_6002_n786# a_8308_n784# Gnd CMOSN w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=50u
+M1741 a_955_n31# clk a_955_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1742 a_18752_n31# clk a_18752_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1743 a_6394_n786# a_6285_n730# a_6382_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1744 vdd a_11527_n786# a_13108_n706# vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1745 a_11515_n786# a_1523_n62# gnd Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1746 a_18952_n62# clk a_18952_n31# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1747 a_15531_n730# a_11907_n786# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1748 a_3367_n31# a_3334_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1749 a_13335_n786# a_13155_n732# a_13347_n740# vdd CMOSP w=60 l=2
++  ad=0.3n pd=0.13m as=0.3n ps=70u
+M1750 a_11745_n730# a_1791_n62# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1751 a_11919_n786# a_11810_n730# a_11907_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1752 a_9776_n721# a_6002_n786# vdd vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=90u
+M1753 a_3635_n31# clk a_3635_n62# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1754 a_5145_n730# a_2327_n62# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1755 a_3935_n62# a_3903_n31# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1756 a_18148_n62# a_15418_n786# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1757 vdd a_719_n62# a_6121_n706# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1758 a_351_n62# a1 gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1759 gnd a_7843_n735# a_7925_n809# Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=20u
+M1760 a_12275_n721# a_2059_n62# vdd vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=90u
+M1761 a_1458_n62# clk gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1762 a_11646_n706# a_1523_n62# a_11646_n751# Gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1763 a_3835_n62# clk a_3835_n31# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1764 a_9788_n786# a_7479_n766# a_9776_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1765 a_18987_n31# clk vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1766 a_13384_n766# a_13335_n786# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1767 a_3031_n62# b3 gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1768 a_3903_n31# a_3870_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1769 a_10655_n406# a_10618_n377# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1770 a_14071_n706# a_12287_n786# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1771 a_12287_n786# a_4203_n62# a_12275_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+M1772 a_16808_n31# a_9238_n786# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1773 a_9966_n730# a_7986_n789# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1774 a_2863_n62# a_2831_n31# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1775 a_7355_n735# a_7318_n706# gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1776 a_17076_n31# a_9513_n786# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1777 gnd a_15806_n730# a_15980_n786# Gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1778 a_13959_n706# a_12287_n786# a_13959_n751# Gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1779 a_3870_n31# clk vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1780 a_2262_n62# clk gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=20u as=50p ps=30u
+M1781 a_13452_n706# a_11907_n786# a_13452_n751# Gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1782 a_10051_n721# a_6382_n786# vdd vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=90u
+M1783 vdd a_451_n62# a_5741_n706# vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=30u
+M1784 a_11895_n721# a_1791_n62# vdd vdd CMOSP w=40 l=2
++  ad=0.2n pd=50u as=0.2n ps=90u
+M1785 a_12026_n706# a_3935_n62# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=50u
+M1786 a_11430_n730# a_3667_n62# vdd vdd CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1787 vdd a_6002_n786# a_8439_n705# vdd CMOSP w=20 l=2
++  ad=100p pd=30u as=100p ps=30u
+C0 a_1791_n62# a_3935_n62# 4.59049f
+C1 a_9238_n786# a_9513_n786# 14.2312f
+C2 a_15418_n786# a_15256_n730# 2.04421f
+C3 a_6538_n735# a_7127_n750# 2.51333f
+C4 a_11907_n786# a_12287_n786# 15.995201f
+C5 a_1523_n62# a_3667_n62# 3.53182f
+C6 a_5778_n735# a_6158_n735# 4.49676f
+C7 a_10655_n406# a_11303_n735# 2.47732f
+C8 a_5778_n735# a_6002_n786# 3.74932f
+C9 a_10655_n406# a_11147_n786# 8.017799f
+C10 a_1255_n62# a_3399_n62# 2.47383f
+C11 a_7706_n732# a_7843_n735# 2.85936f
+C12 a_5622_n786# a_6002_n786# 18.1945f
+C13 a_10985_n730# a_11147_n786# 3.3432f
+C14 a_6382_n786# a_7986_n789# 3.23427f
+C15 a_6382_n786# a_6538_n735# 3.11407f
+C16 a_11745_n730# a_11907_n786# 2.22978f
+C17 a_10655_n406# gnd 4.19411f
+C18 a_9513_n786# a_9351_n730# 2.04421f
+C19 a_7127_n750# a_7479_n766# 4.03786f
+C20 a_5460_n730# a_5622_n786# 2.0199f
+C21 a_11907_n786# a_13384_n766# 2.54311f
+C22 a_10655_n406# a_11907_n786# 2.24872f
+C23 a_6002_n786# a_6382_n786# 15.995201f
+C24 a_15693_n786# a_15531_n730# 2.0199f
+C25 a_12125_n730# a_12287_n786# 2.60092f
+C26 a_4471_n62# a_5398_n735# 2.47732f
+C27 a_5080_n730# a_5242_n786# 3.3432f
+C28 a_4471_n62# a_5242_n786# 8.017799f
+C29 a_987_n62# a_3131_n62# 5.64929f
+C30 a_5840_n730# a_6002_n786# 2.22978f
+C31 a_13611_n732# a_13748_n735# 2.85936f
+C32 a_8676_n831# vdd 3.53758f
+C33 a_183_n62# clk 9.33508f
+C34 a_719_n62# a_2863_n62# 4.59049f
+C35 a_9788_n786# a_9626_n730# 2.0199f
+C36 a_7584_n735# a_7706_n732# 2.70722f
+C37 a_12287_n786# a_13891_n789# 3.23427f
+C38 a_451_n62# a_2595_n62# 3.53182f
+C39 a_13260_n735# a_13155_n732# 2.52062f
+C40 a_183_n62# a_2327_n62# 2.47325f
+C41 a_4471_n62# a_6002_n786# 2.24872f
+C42 a_7479_n766# a_7986_n789# 3.21329f
+C43 a_15968_n786# a_15806_n730# 2.0199f
+C44 a_8676_n831# a_14581_n831# 7.94229f
+C45 a_6220_n730# a_6382_n786# 2.60092f
+C46 a_11303_n735# a_11683_n735# 5.30443f
+C47 a_15968_n786# a_8676_n831# 4.69559f
+C48 a_11303_n735# a_11527_n786# 6.04021f
+C49 a_11147_n786# a_11527_n786# 17.3314f
+C50 vdd clk 38.1779f
+C51 a_10655_n406# a_11527_n786# 2.74232f
+C52 a_15693_n786# a_15968_n786# 6.50617f
+C53 a_13384_n766# a_13891_n789# 3.21329f
+C54 a_6002_n786# a_7479_n766# 2.54311f
+C55 a_13032_n750# a_13384_n766# 4.03786f
+C56 a_10063_n786# a_9901_n730# 2.0199f
+C57 a_15418_n786# a_15693_n786# 6.43797f
+C58 vdd gnd 66.1397f
+C59 a_13489_n735# a_13611_n732# 2.70722f
+C60 a_12443_n735# a_13032_n750# 2.51333f
+C61 a_7355_n735# a_7250_n732# 2.52062f
+C62 a_15143_n786# a_15418_n786# 5.06887f
+C63 a_11683_n735# a_12063_n735# 4.49676f
+C64 a_11683_n735# a_11907_n786# 3.74932f
+C65 a_4471_n62# gnd 4.22789f
+C66 a_10063_n786# a_15143_n786# 2.7176f
+C67 a_11527_n786# a_11907_n786# 18.1945f
+C68 a_5398_n735# a_5778_n735# 5.30443f
+C69 a_5398_n735# a_5622_n786# 6.04021f
+C70 a_12287_n786# a_12443_n735# 3.11407f
+C71 a_9788_n786# a_10063_n786# 15.6685f
+C72 a_5242_n786# a_5622_n786# 17.3314f
+C73 a_2059_n62# a_4203_n62# 5.64929f
+C74 a_9513_n786# a_9788_n786# 15.600301f
+C75 a_4471_n62# a_5622_n786# 2.74232f
+C76 a_11365_n730# a_11527_n786# 2.0199f
+C77 gnd 0 0.122782p
+C78 clk 0 54.522102f
+C79 vdd 0 0.476396p
+C80 a_15871_n730# 0 2.02842f 
+C81 a_15321_n730# 0 2.42094f 
+C82 a_15046_n730# 0 2.47401f 
+C83 a_14981_n730# 0 2.14165f 
+C84 a_13891_n789# 0 13.9923f 
+C85 a_13996_n735# 0 4.30623f 
+C86 a_14255_n735# 0 2.05993f 
+C87 a_13384_n766# 0 6.30474f 
+C88 a_13748_n735# 0 2.04248f 
+C89 a_13611_n732# 0 2.36533f 
+C90 a_13489_n735# 0 2.37288f 
+C91 a_13032_n750# 0 7.42371f 
+C92 a_12443_n735# 0 6.00008f 
+C93 a_13155_n732# 0 2.29071f 
+C94 a_12287_n786# 0 12.137099f 
+C95 a_12063_n735# 0 9.27401f 
+C96 a_11907_n786# 0 11.9096f 
+C97 a_11683_n735# 0 5.43014f 
+C98 a_11527_n786# 0 10.515401f 
+C99 a_11303_n735# 0 13.0262f 
+C100 a_11147_n786# 0 18.2824f 
+C101 a_11050_n730# 0 2.47401f 
+C102 a_9966_n730# 0 2.02842f 
+C103 a_9416_n730# 0 2.42094f 
+C104 a_9141_n730# 0 2.47401f 
+C105 a_9076_n730# 0 2.14165f 
+C106 a_7986_n789# 0 13.9923f 
+C107 a_8091_n735# 0 4.30623f 
+C108 a_8350_n735# 0 2.05993f 
+C109 a_7479_n766# 0 6.30474f 
+C110 a_7843_n735# 0 2.04248f 
+C111 a_7706_n732# 0 2.36533f 
+C112 a_7584_n735# 0 2.37288f 
+C113 a_7127_n750# 0 7.42371f 
+C114 a_6538_n735# 0 6.00008f 
+C115 a_7250_n732# 0 2.29071f 
+C116 a_6382_n786# 0 12.137099f 
+C117 a_6158_n735# 0 9.27401f 
+C118 a_6002_n786# 0 11.9096f 
+C119 a_5778_n735# 0 5.43014f 
+C120 a_5622_n786# 0 10.515401f 
+C121 a_5398_n735# 0 13.0262f 
+C122 a_5242_n786# 0 18.2824f 
+C123 a_5145_n730# 0 2.47401f 
+C124 a_10655_n406# 0 12.6745f 
+C125 a_4739_n62# 0 7.73392f 
+C126 a_4471_n62# 0 13.367499f 
+C127 a_4203_n62# 0 12.8852f 
+C128 a_3935_n62# 0 12.318901f 
+C129 a_3667_n62# 0 11.9155f 
+C130 a_3399_n62# 0 12.4786f 
+C131 a_3131_n62# 0 7.96758f 
+C132 a_2863_n62# 0 7.430069f 
+C133 a_2595_n62# 0 7.02663f 
+C134 a_2327_n62# 0 7.58969f 
+C135 a_2059_n62# 0 14.761901f 
+C136 a_1791_n62# 0 12.8191f 
+C137 a_1523_n62# 0 12.637f 
+C138 a_1255_n62# 0 12.8202f 
+C139 a_987_n62# 0 9.879539f 
+C140 a_719_n62# 0 7.9368f 
+C141 a_451_n62# 0 7.765491f 
+C142 a_183_n62# 0 6.76501f 
+C143 a_14581_n831# 0 7.80509f 
+C144 a_8676_n831# 0 15.145499f 
+C145 a_15968_n786# 0 4.89386f 
+C146 a_15693_n786# 0 4.34711f 
+C147 a_15418_n786# 0 5.52644f 
+C148 a_15143_n786# 0 10.337901f 
+C149 a_10063_n786# 0 8.719661f 
+C150 a_9788_n786# 0 6.83866f 
+C151 a_9513_n786# 0 8.01798f 
+C152 a_9238_n786# 0 14.1851f 
+
+
+
+* Supply Voltage (1.8V)
+Vdd vdd 0 1.8V
+
+* Clock Source (10ns Period, 100MHz)
+Vclk clk 0 PULSE(0 1.8 0 100p 100p 5n 10n)
+
+* SIMD Mode Control: 0V = 8-bit Mode (SIMD_MODE = 0), 1.8V = Dual 4-bit Mode (SIMD_MODE = 1)
+Vsimd simd_mode 0 0V
+* To test Dual 4-bit Mode, comment out the line above and uncomment below:
+* Vsimd simd_mode 0 1.8V
+
+* Worst-Case Carry Propagation Vector: A = 0xFF (11111111), B = 0x00 (00000000)
+Va0 a0 0 1.8V
+Va1 a1 0 1.8V
+Va2 a2 0 1.8V
+Va3 a3 0 1.8V
+Va4 a4 0 1.8V
+Va5 a5 0 1.8V
+Va6 a6 0 1.8V
+Va7 a7 0 1.8V
+
+Vb0 b0 0 0V
+Vb1 b1 0 0V
+Vb2 b2 0 0V
+Vb3 b3 0 0V
+Vb4 b4 0 0V
+Vb5 b5 0 0V
+Vb6 b6 0 0V
+Vb7 b7 0 0V
+
+* cin0 toggles 0 -> 1 at 8ns (just before the 10ns rising clock edge so input FFs capture it)
+Vcin0 cin0 0 PULSE(0 1.8 8n 100p 100p 20n 40n)
+
+* Simulation Commands
+.tran 0.05n 50n
+.control
+run
+set curplottitle= Prapti_shah-2025112010-p2-simd_registered-post-layout
+plot v(clk) v(cin0)+2 v(cout0)+4 v(s7)+6 v(cout1)+8
+
+* Measure propagation delay from the 20ns output capture edge to registered outputs
+meas tran tpd_s7_fall trig v(clk) val=0.9 rise=1 td=15n targ v(s7) val=0.9 fall=1 td=15n
+meas tran tpd_cout1_rise trig v(clk) val=0.9 rise=1 td=15n targ v(cout1) val=0.9 rise=1 td=15n
+
+* Measure average current for dynamic power calculation over 2 clock cycles
+meas tran i_avg avg i(Vdd) from=10n to=30n
+.endc
+.end

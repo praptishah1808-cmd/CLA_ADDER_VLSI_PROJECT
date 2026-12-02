@@ -1,0 +1,27 @@
+* 2-input XOR Gate Testbench
+.include "TSMC_180nm.txt"
+.include "xor.cir"
+
+.param LAMBDA = 0.09u
+
+* Power Supply
+Vdd vdd gnd 1.8V
+
+* Input pulses with offset periods to test all truth table combinations
+VinA a gnd PULSE(0 1.8 0 0.1n 0.1n 5n 10n)
+VinB b gnd PULSE(0 1.8 0 0.1n 0.1n 10n 20n)
+
+* XOR gate instantiation (updated to match the 5 pins: a b out vdd gnd)
+X1 a b out vdd gnd xor
+
+* 40ns analysis covers two full periods of VinB
+.tran 0.1n 40n
+
+.control
+run
+set curplottitle=Prapti_Shah_2025112010-p1_q3_xor
+set hcopydevtype=svg
+set color0=white
+set color1=black
+plot v(a) v(b)+2 v(out)+4
+.endc

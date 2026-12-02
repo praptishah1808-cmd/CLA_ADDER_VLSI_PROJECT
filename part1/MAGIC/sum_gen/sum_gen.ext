@@ -1,0 +1,292 @@
+timestamp 1794673600
+version 8.3
+tech scmos
+style TSMC0.18um(tsmc18)from:t11b
+scale 1000 1 9
+resistclasses 6700 7500 929000 929000 1 7700 7700 80 80 80 70 70 40
+node "a_1029_n117#" 13 0 1029 -117 ndif 200 60 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "a_1005_n117#" 13 0 1005 -117 ndif 200 60 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "a_754_n117#" 13 0 754 -117 ndif 200 60 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "a_730_n117#" 13 0 730 -117 ndif 200 60 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "a_479_n117#" 13 0 479 -117 ndif 200 60 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "a_455_n117#" 13 0 455 -117 ndif 200 60 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "a_204_n117#" 13 0 204 -117 ndif 200 60 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "a_180_n117#" 13 0 180 -117 ndif 200 60 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "a_1029_n52#" 30 0 1029 -52 pdif 0 0 400 100 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "s3" 48 780.402 1017 -117 ndif 200 60 400 100 0 0 0 0 0 0 0 0 0 0 1346 526 103 72 0 0 0 0 0 0 0 0
+equiv "s3" "xor_11.out"
+node "a_1005_n52#" 30 0 1005 -52 pdif 0 0 400 100 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "xor_11.bbar" 429 2028.42 920 -61 ndif 50 30 100 50 0 0 0 0 0 0 216 208 0 0 1540 972 396 262 0 0 0 0 0 0 0 0
+equiv "xor_11.bbar" "inv_10.out"
+node "xor_11.abar" 464 1113.95 855 -61 ndif 50 30 100 50 0 0 0 0 0 0 234 226 0 0 1264 804 654 434 0 0 0 0 0 0 0 0
+equiv "xor_11.abar" "inv_9.out"
+node "a_754_n52#" 30 0 754 -52 pdif 0 0 400 100 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "s2" 55 1526.17 742 -117 ndif 200 60 400 100 0 0 0 0 0 0 0 0 0 0 1319 508 928 622 0 0 0 0 0 0 0 0
+equiv "s2" "xor_8.out"
+node "a_730_n52#" 30 0 730 -52 pdif 0 0 400 100 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "c3" 656 6900.9 914 -46 pc 0 0 0 0 0 0 0 0 0 0 350 338 0 0 1694 1108 3306 2202 0 0 0 0 0 0 0 0
+equiv "c3" "inv_10.in"
+equiv "c3" "xor_11.b"
+node "p3" 625 3061.71 849 -46 pc 0 0 0 0 0 0 0 0 0 0 336 324 0 0 1454 964 2997 1996 0 0 0 0 0 0 0 0
+equiv "p3" "inv_9.in"
+equiv "p3" "xor_11.a"
+node "xor_8.bbar" 428 1724.59 645 -61 ndif 50 30 100 50 0 0 0 0 0 0 216 208 0 0 1459 918 396 262 0 0 0 0 0 0 0 0
+equiv "xor_8.bbar" "inv_7.out"
+node "xor_8.abar" 464 1113.95 580 -61 ndif 50 30 100 50 0 0 0 0 0 0 234 226 0 0 1264 804 654 434 0 0 0 0 0 0 0 0
+equiv "xor_8.abar" "inv_6.out"
+node "a_479_n52#" 30 0 479 -52 pdif 0 0 400 100 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "s1" 62 2333.64 467 -117 ndif 200 60 400 100 0 0 0 0 0 0 0 0 0 0 1292 490 1753 1172 0 0 0 0 0 0 0 0
+equiv "s1" "xor_5.out"
+node "a_455_n52#" 30 0 455 -52 pdif 0 0 400 100 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "c2" 648 2677.31 639 -46 pc 0 0 0 0 0 0 0 0 0 0 350 338 0 0 1532 1000 2481 1652 0 0 0 0 0 0 0 0
+equiv "c2" "inv_7.in"
+equiv "c2" "xor_8.b"
+node "p2" 616 2526.16 574 -46 pc 0 0 0 0 0 0 0 0 0 0 336 324 0 0 1292 856 2172 1446 0 0 0 0 0 0 0 0
+equiv "p2" "inv_6.in"
+equiv "p2" "xor_8.a"
+node "xor_5.bbar" 432 2420.94 370 -61 ndif 50 30 100 50 0 0 0 0 0 0 216 208 0 0 1864 1188 396 262 0 0 0 0 0 0 0 0
+equiv "xor_5.bbar" "inv_4.out"
+node "xor_5.abar" 464 1546.93 305 -61 ndif 50 30 100 50 0 0 0 0 0 0 234 226 0 0 1264 804 654 434 0 0 0 0 0 0 0 0
+equiv "xor_5.abar" "inv_3.out"
+node "a_204_n52#" 30 0 204 -52 pdif 0 0 400 100 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "s0" 69 6413.88 192 -117 ndif 200 60 400 100 0 0 0 0 0 0 0 0 0 0 1238 454 2578 1722 0 0 0 0 0 0 0 0
+equiv "s0" "xor_2.out"
+node "a_180_n52#" 30 0 180 -52 pdif 0 0 400 100 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "gnd" 1208 5554.22 23 -61 ndc 1200 640 320 320 0 0 0 0 0 0 0 0 0 0 2632 1320 300 240 14376 5888 0 0 0 0 0 0
+equiv "gnd" "inv_0.gnd"
+equiv "gnd" "inv_1.gnd"
+equiv "gnd" "xor_2.gnd"
+equiv "gnd" "inv_3.gnd"
+equiv "gnd" "inv_4.gnd"
+equiv "gnd" "xor_5.gnd"
+equiv "gnd" "inv_6.gnd"
+equiv "gnd" "inv_7.gnd"
+equiv "gnd" "xor_8.gnd"
+equiv "gnd" "inv_9.gnd"
+equiv "gnd" "inv_10.gnd"
+equiv "gnd" "xor_11.gnd"
+node "c1" 639 2256.2 364 -46 pc 0 0 0 0 0 0 0 0 0 0 350 338 0 0 1370 892 1656 1102 0 0 0 0 0 0 0 0
+equiv "c1" "inv_4.in"
+equiv "c1" "xor_5.b"
+node "p1" 607 1878.39 299 -46 pc 0 0 0 0 0 0 0 0 0 0 336 324 0 0 1130 748 1347 896 0 0 0 0 0 0 0 0
+equiv "p1" "inv_3.in"
+equiv "p1" "xor_5.a"
+node "xor_2.bbar" 432 2474.01 95 -61 ndif 50 30 100 50 0 0 0 0 0 0 216 208 0 0 1945 1242 396 262 0 0 0 0 0 0 0 0
+equiv "xor_2.bbar" "inv_1.out"
+node "xor_2.abar" 469 2141.65 30 -61 ndif 50 30 100 50 0 0 0 0 0 0 234 226 0 0 1831 1182 654 434 0 0 0 0 0 0 0 0
+equiv "xor_2.abar" "inv_0.out"
+node "c0" 630 1955.95 89 -46 pc 0 0 0 0 0 0 0 0 0 0 350 338 0 0 1208 784 831 552 0 0 0 0 0 0 0 0
+equiv "c0" "inv_1.in"
+equiv "c0" "xor_2.b"
+node "p0" 599 2138.5 24 -46 pc 0 0 0 0 0 0 0 0 0 0 336 324 0 0 968 640 522 346 0 0 0 0 0 0 0 0
+equiv "p0" "inv_0.in"
+equiv "p0" "xor_2.a"
+node "vdd" 47459 27509.4 16 -38 nw 448 448 2400 1120 22432 2144 0 0 0 0 0 0 0 0 4496 2168 300 240 9924 2920 0 0 0 0 0 0
+equiv "vdd" "inv_0.vdd"
+equiv "vdd" "inv_1.vdd"
+equiv "vdd" "xor_2.vdd"
+equiv "vdd" "inv_3.vdd"
+equiv "vdd" "inv_4.vdd"
+equiv "vdd" "xor_5.vdd"
+equiv "vdd" "inv_6.vdd"
+equiv "vdd" "inv_7.vdd"
+equiv "vdd" "xor_8.vdd"
+equiv "vdd" "inv_9.vdd"
+equiv "vdd" "inv_10.vdd"
+equiv "vdd" "xor_11.vdd"
+cap "vdd" "p0" 67.1529
+cap "xor_11.bbar" "a_1029_n117#" 0.170067
+cap "xor_11.abar" "s3" 2019.9
+cap "gnd" "a_1005_n117#" 0.181333
+cap "p3" "s2" 12.5895
+cap "xor_5.bbar" "c3" 230.262
+cap "gnd" "xor_11.bbar" 190.871
+cap "c2" "xor_8.bbar" 947.286
+cap "s0" "c2" 12.7046
+cap "gnd" "s1" 108.052
+cap "c1" "a_479_n52#" 0.0339489
+cap "xor_2.abar" "p3" 12.7048
+cap "vdd" "s2" 97.9517
+cap "xor_5.abar" "xor_5.bbar" 904.606
+cap "c1" "gnd" 60.7433
+cap "xor_2.bbar" "s0" 119.406
+cap "vdd" "p2" 67.1529
+cap "c0" "p0" 1079.74
+cap "vdd" "xor_2.abar" 263.733
+cap "xor_8.bbar" "a_754_n117#" 0.170067
+cap "xor_11.bbar" "s3" 119.406
+cap "s1" "s3" 4.31174
+cap "gnd" "a_1029_n117#" 0.226666
+cap "c3" "s2" 12.5895
+cap "c2" "p3" 1426.8
+cap "s1" "xor_8.abar" 367.14
+cap "s0" "xor_11.abar" 379.326
+cap "vdd" "a_754_n52#" 0.226666
+cap "xor_2.bbar" "p3" 12.7048
+cap "xor_2.abar" "c3" 379.672
+cap "p1" "s0" 12.935
+cap "vdd" "c2" 66.6733
+cap "c0" "xor_2.abar" 1368.76
+cap "vdd" "xor_2.bbar" 262.443
+cap "xor_5.bbar" "a_479_n117#" 0.170067
+cap "p3" "xor_11.abar" 68.4754
+cap "gnd" "s3" 82.4987
+cap "s0" "xor_11.bbar" 12.5894
+cap "s1" "xor_8.bbar" 229.801
+cap "xor_2.bbar" "a_204_n117#" 0.170067
+cap "s0" "s1" 3.96599
+cap "xor_5.bbar" "p2" 12.9352
+cap "xor_2.bbar" "c3" 12.7048
+cap "gnd" "xor_8.abar" 140.676
+cap "vdd" "xor_11.abar" 263.733
+cap "c1" "s0" 12.7046
+cap "vdd" "a_455_n52#" 0.181333
+cap "c0" "xor_2.bbar" 770.454
+cap "p0" "xor_2.abar" 64.7398
+cap "vdd" "p1" 67.1529
+cap "c3" "xor_11.abar" 1364.39
+cap "p3" "xor_11.bbar" 1548.69
+cap "s1" "p3" 12.5895
+cap "xor_5.bbar" "c2" 12.9352
+cap "gnd" "xor_8.bbar" 190.871
+cap "vdd" "xor_11.bbar" 262.443
+cap "gnd" "s0" 121.438
+cap "xor_2.abar" "p2" 12.7048
+cap "vdd" "s1" 97.9517
+cap "p1" "xor_5.abar" 268.46
+cap "c0" "p1" 469.8
+cap "p0" "xor_2.bbar" 1177.55
+cap "vdd" "c1" 66.6733
+cap "c3" "xor_11.bbar" 1040.19
+cap "s0" "s3" 3.96599
+cap "s1" "c3" 12.5895
+cap "gnd" "a_180_n117#" 0.181333
+cap "xor_8.abar" "xor_8.bbar" 904.49
+cap "c2" "s2" 124.196
+cap "vdd" "a_1005_n52#" 0.181333
+cap "s0" "xor_8.abar" 379.326
+cap "p2" "c2" 2407.99
+cap "gnd" "p3" 138.076
+cap "xor_5.abar" "s1" 2044.21
+cap "vdd" "a_479_n52#" 0.226666
+cap "xor_2.bbar" "p2" 12.7048
+cap "xor_2.abar" "c2" 12.7048
+cap "c1" "xor_5.abar" 1364.39
+cap "p1" "xor_5.bbar" 1362.89
+cap "xor_2.abar" "xor_2.bbar" 1771.78
+cap "c2" "a_754_n52#" 0.0339489
+cap "gnd" "a_204_n117#" 0.226666
+cap "s0" "xor_8.bbar" 12.5894
+cap "vdd" "s3" 97.9517
+cap "gnd" "c3" 86.8039
+cap "xor_5.bbar" "s1" 119.406
+cap "xor_2.bbar" "c2" 12.7048
+cap "gnd" "xor_5.abar" 140.777
+cap "c1" "xor_5.bbar" 956.256
+cap "vdd" "xor_8.abar" 263.733
+cap "xor_2.abar" "p1" 12.7048
+cap "vdd" "a_180_n52#" 0.181333
+cap "c0" "gnd" 48.1692
+cap "s2" "xor_11.bbar" 229.801
+cap "c3" "s3" 124.196
+cap "s1" "s2" 538.434
+cap "gnd" "a_455_n117#" 0.181333
+cap "s0" "p3" 12.935
+cap "vdd" "a_1029_n52#" 0.226666
+cap "p2" "s1" 12.7047
+cap "c1" "p2" 948.3
+cap "gnd" "xor_5.bbar" 190.871
+cap "vdd" "xor_8.bbar" 262.443
+cap "xor_2.bbar" "p1" 12.7048
+cap "xor_2.abar" "c1" 12.7048
+cap "vdd" "s0" 97.9517
+cap "p0" "gnd" 100.354
+cap "c3" "a_1029_n52#" 0.0339489
+cap "gnd" "a_479_n117#" 0.226666
+cap "s0" "c3" 12.7046
+cap "gnd" "s2" 95.2755
+cap "c2" "s1" 12.7047
+cap "s0" "xor_5.abar" 379.326
+cap "gnd" "p2" 125.502
+cap "vdd" "p3" 67.1529
+cap "xor_2.bbar" "c1" 12.7048
+cap "vdd" "a_204_n52#" 0.226666
+cap "xor_2.abar" "gnd" 140.777
+cap "c0" "s0" 160.448
+cap "s2" "s3" 59.9341
+cap "xor_11.abar" "xor_11.bbar" 904.49
+cap "s1" "xor_11.abar" 367.14
+cap "gnd" "a_730_n117#" 0.181333
+cap "p3" "c3" 3072.18
+cap "xor_8.abar" "s2" 2019.9
+cap "p2" "xor_8.abar" 68.4754
+cap "s0" "xor_5.bbar" 12.5894
+cap "gnd" "c2" 73.3174
+cap "vdd" "c3" 66.6733
+cap "c0" "a_204_n52#" 0.0339489
+cap "xor_2.bbar" "gnd" 190.871
+cap "p1" "c1" 1743.58
+cap "vdd" "xor_5.abar" 263.733
+cap "vdd" "c0" 66.6733
+cap "s1" "xor_11.bbar" 12.4743
+cap "gnd" "a_754_n117#" 0.226666
+cap "xor_8.bbar" "s2" 119.406
+cap "s0" "s2" 3.96599
+cap "xor_5.bbar" "p3" 12.9352
+cap "gnd" "xor_11.abar" 140.676
+cap "c2" "xor_8.abar" 1364.39
+cap "p2" "xor_8.bbar" 1544.3
+cap "s0" "p2" 12.935
+cap "vdd" "a_730_n52#" 0.181333
+cap "c1" "s1" 160.678
+cap "p1" "gnd" 112.826
+cap "xor_2.abar" "s0" 1834.51
+cap "vdd" "xor_5.bbar" 262.443
+fet nfet 1039 -117 1040 -116 40 44 "Gnd!" "xor_11.abar" 4 0 "a_1029_n117#" 20 100,30 "gnd" 20 100,50
+fet nfet 1027 -117 1028 -116 40 44 "Gnd!" "xor_11.bbar" 4 0 "s3" 20 100,30 "a_1029_n117#" 20 100,30
+fet nfet 1015 -117 1016 -116 40 44 "Gnd!" "c3" 4 0 "a_1005_n117#" 20 100,30 "s3" 20 100,30
+fet nfet 1003 -117 1004 -116 40 44 "Gnd!" "p3" 4 0 "gnd" 20 100,50 "a_1005_n117#" 20 100,30
+fet nfet 764 -117 765 -116 40 44 "Gnd!" "xor_8.abar" 4 0 "a_754_n117#" 20 100,30 "gnd" 20 100,50
+fet nfet 752 -117 753 -116 40 44 "Gnd!" "xor_8.bbar" 4 0 "s2" 20 100,30 "a_754_n117#" 20 100,30
+fet nfet 740 -117 741 -116 40 44 "Gnd!" "c2" 4 0 "a_730_n117#" 20 100,30 "s2" 20 100,30
+fet nfet 728 -117 729 -116 40 44 "Gnd!" "p2" 4 0 "gnd" 20 100,50 "a_730_n117#" 20 100,30
+fet nfet 489 -117 490 -116 40 44 "Gnd!" "xor_5.abar" 4 0 "a_479_n117#" 20 100,30 "gnd" 20 100,50
+fet nfet 477 -117 478 -116 40 44 "Gnd!" "xor_5.bbar" 4 0 "s1" 20 100,30 "a_479_n117#" 20 100,30
+fet nfet 465 -117 466 -116 40 44 "Gnd!" "c1" 4 0 "a_455_n117#" 20 100,30 "s1" 20 100,30
+fet nfet 453 -117 454 -116 40 44 "Gnd!" "p1" 4 0 "gnd" 20 100,50 "a_455_n117#" 20 100,30
+fet nfet 214 -117 215 -116 40 44 "Gnd!" "xor_2.abar" 4 0 "a_204_n117#" 20 100,30 "gnd" 20 100,50
+fet nfet 202 -117 203 -116 40 44 "Gnd!" "xor_2.bbar" 4 0 "s0" 20 100,30 "a_204_n117#" 20 100,30
+fet nfet 190 -117 191 -116 40 44 "Gnd!" "c0" 4 0 "a_180_n117#" 20 100,30 "s0" 20 100,30
+fet nfet 178 -117 179 -116 40 44 "Gnd!" "p0" 4 0 "gnd" 20 100,50 "a_180_n117#" 20 100,30
+fet pfet 1039 -52 1040 -51 80 84 "vdd" "xor_11.abar" 4 0 "a_1029_n52#" 40 200,50 "vdd" 40 200,90
+fet pfet 1027 -52 1028 -51 80 84 "vdd" "c3" 4 0 "s3" 40 200,50 "a_1029_n52#" 40 200,50
+fet pfet 1015 -52 1016 -51 80 84 "vdd" "xor_11.bbar" 4 0 "a_1005_n52#" 40 200,50 "s3" 40 200,50
+fet pfet 1003 -52 1004 -51 80 84 "vdd" "p3" 4 0 "vdd" 40 200,90 "a_1005_n52#" 40 200,50
+fet nfet 918 -61 919 -60 20 24 "Gnd!" "c3" 4 0 "gnd" 10 50,30 "xor_11.bbar" 10 50,30
+fet nfet 853 -61 854 -60 20 24 "Gnd!" "p3" 4 0 "gnd" 10 50,30 "xor_11.abar" 10 50,30
+fet pfet 918 -31 919 -30 40 44 "vdd" "c3" 4 0 "vdd" 20 100,50 "xor_11.bbar" 20 100,50
+fet pfet 853 -31 854 -30 40 44 "vdd" "p3" 4 0 "vdd" 20 100,50 "xor_11.abar" 20 100,50
+fet pfet 764 -52 765 -51 80 84 "vdd" "xor_8.abar" 4 0 "a_754_n52#" 40 200,50 "vdd" 40 200,90
+fet pfet 752 -52 753 -51 80 84 "vdd" "c2" 4 0 "s2" 40 200,50 "a_754_n52#" 40 200,50
+fet pfet 740 -52 741 -51 80 84 "vdd" "xor_8.bbar" 4 0 "a_730_n52#" 40 200,50 "s2" 40 200,50
+fet pfet 728 -52 729 -51 80 84 "vdd" "p2" 4 0 "vdd" 40 200,90 "a_730_n52#" 40 200,50
+fet nfet 643 -61 644 -60 20 24 "Gnd!" "c2" 4 0 "gnd" 10 50,30 "xor_8.bbar" 10 50,30
+fet nfet 578 -61 579 -60 20 24 "Gnd!" "p2" 4 0 "gnd" 10 50,30 "xor_8.abar" 10 50,30
+fet pfet 643 -31 644 -30 40 44 "vdd" "c2" 4 0 "vdd" 20 100,50 "xor_8.bbar" 20 100,50
+fet pfet 578 -31 579 -30 40 44 "vdd" "p2" 4 0 "vdd" 20 100,50 "xor_8.abar" 20 100,50
+fet pfet 489 -52 490 -51 80 84 "vdd" "xor_5.abar" 4 0 "a_479_n52#" 40 200,50 "vdd" 40 200,90
+fet pfet 477 -52 478 -51 80 84 "vdd" "c1" 4 0 "s1" 40 200,50 "a_479_n52#" 40 200,50
+fet pfet 465 -52 466 -51 80 84 "vdd" "xor_5.bbar" 4 0 "a_455_n52#" 40 200,50 "s1" 40 200,50
+fet pfet 453 -52 454 -51 80 84 "vdd" "p1" 4 0 "vdd" 40 200,90 "a_455_n52#" 40 200,50
+fet nfet 368 -61 369 -60 20 24 "Gnd!" "c1" 4 0 "gnd" 10 50,30 "xor_5.bbar" 10 50,30
+fet nfet 303 -61 304 -60 20 24 "Gnd!" "p1" 4 0 "gnd" 10 50,30 "xor_5.abar" 10 50,30
+fet pfet 368 -31 369 -30 40 44 "vdd" "c1" 4 0 "vdd" 20 100,50 "xor_5.bbar" 20 100,50
+fet pfet 303 -31 304 -30 40 44 "vdd" "p1" 4 0 "vdd" 20 100,50 "xor_5.abar" 20 100,50
+fet pfet 214 -52 215 -51 80 84 "vdd" "xor_2.abar" 4 0 "a_204_n52#" 40 200,50 "vdd" 40 200,90
+fet pfet 202 -52 203 -51 80 84 "vdd" "c0" 4 0 "s0" 40 200,50 "a_204_n52#" 40 200,50
+fet pfet 190 -52 191 -51 80 84 "vdd" "xor_2.bbar" 4 0 "a_180_n52#" 40 200,50 "s0" 40 200,50
+fet pfet 178 -52 179 -51 80 84 "vdd" "p0" 4 0 "vdd" 40 200,90 "a_180_n52#" 40 200,50
+fet nfet 93 -61 94 -60 20 24 "Gnd!" "c0" 4 0 "gnd" 10 50,30 "xor_2.bbar" 10 50,30
+fet nfet 28 -61 29 -60 20 24 "Gnd!" "p0" 4 0 "gnd" 10 50,30 "xor_2.abar" 10 50,30
+fet pfet 93 -31 94 -30 40 44 "vdd" "c0" 4 0 "vdd" 20 100,50 "xor_2.bbar" 20 100,50
+fet pfet 28 -31 29 -30 40 44 "vdd" "p0" 4 0 "vdd" 20 100,50 "xor_2.abar" 20 100,50

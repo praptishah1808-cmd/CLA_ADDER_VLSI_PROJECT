@@ -1,0 +1,50 @@
+.subckt or4 a b c d out vdd gnd
+.param width_P = {20*LAMBDA}
+.param width_N = {10*LAMBDA}
+
+* 4input NOR gate Wn = width_N Wp = 4*width_P *
+M1 x a vdd vdd CMOSP W={4*width_P} L={2*LAMBDA}
++ AS={5*4*width_P*LAMBDA}
++ PS={10*LAMBDA+2*4*width_P} AD={5*4*width_P*LAMBDA}
++ PD={10*LAMBDA+2*4*width_P}
+
+M2 y b x vdd CMOSP W={4*width_P} L={2*LAMBDA}
++ AS={5*4*width_P*LAMBDA}
++ PS={10*LAMBDA+2*4*width_P} AD={5*4*width_P*LAMBDA}
++ PD={10*LAMBDA+2*4*width_P}
+
+M3 z c y vdd CMOSP W={4*width_P} L={2*LAMBDA}
++ AS={5*4*width_P*LAMBDA}
++ PS={10*LAMBDA+2*4*width_P} AD={5*4*width_P*LAMBDA}
++ PD={10*LAMBDA+2*4*width_P}
+
+M4 nout d z vdd CMOSP W={4*width_P} L={2*LAMBDA}
++ AS={5*4*width_P*LAMBDA}
++ PS={10*LAMBDA+2*4*width_P} AD={5*4*width_P*LAMBDA}
++ PD={10*LAMBDA+2*4*width_P}
+
+M5 nout a gnd gnd CMOSN W={width_N} L={2*LAMBDA}
++ AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N}
++ AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+
+M6 nout b gnd gnd CMOSN W={width_N} L={2*LAMBDA}
++ AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N}
++ AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+
+M7 nout c gnd gnd CMOSN W={width_N} L={2*LAMBDA}
++ AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N}
++ AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+
+M8 nout d gnd gnd CMOSN W={width_N} L={2*LAMBDA}
++ AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N}
++ AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+
+*not gate*
+M9 out nout vdd vdd CMOSP W={width_P} L={2*LAMBDA}
++ AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P}
++ AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+
+M10 out nout gnd gnd CMOSN W={width_N} L={2*LAMBDA}
++ AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N}
++ AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+.ends or4

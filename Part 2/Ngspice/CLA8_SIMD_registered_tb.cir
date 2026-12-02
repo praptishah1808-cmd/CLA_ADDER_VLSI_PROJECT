@@ -1,0 +1,137 @@
+Part II - Registered 8-bit SIMD CLA schematic verification
+* Run from Part2_SIMD/Ngspice. Use the Part 1 cells and transistor models.
+.include "../../Part1_CLA/Ngspice/NOT.cir"
+.include "../../Part1_CLA/Ngspice/and2.cir"
+.include "../../Part1_CLA/Ngspice/and3.cir"
+.include "../../Part1_CLA/Ngspice/and4.cir"
+.include "../../Part1_CLA/Ngspice/and5.cir"
+.include "../../Part1_CLA/Ngspice/or2.cir"
+.include "../../Part1_CLA/Ngspice/or3.cir"
+.include "../../Part1_CLA/Ngspice/or4.cir"
+.include "../../Part1_CLA/Ngspice/or5.cir"
+.include "../../Part1_CLA/Ngspice/xor.cir"
+.include "../../Part1_CLA/Ngspice/pg_gen.cir"
+.include "../../Part1_CLA/Ngspice/carry_gen.cir"
+.include "../../Part1_CLA/Ngspice/sum_gen.cir"
+.include "../../Part1_CLA/Ngspice/tspc-dff.cir"
+.param LAMBDA=0.09u
+
+* The combinational part of a Part 1 4-bit CLA.
+.subckt registered_cla4 a0 a1 a2 a3 b0 b1 b2 b3 cin s0 s1 s2 s3 cout vdd gnd
+Xpg a0 a1 a2 a3 b0 b1 b2 b3 p0 p1 p2 p3 g0 g1 g2 g3 vdd gnd pg_gen
+Xcarry p0 p1 p2 p3 g0 g1 g2 g3 cin c1 c2 c3 cout vdd gnd carry_gen
+Xsum p0 p1 p2 p3 cin c1 c2 c3 s0 s1 s2 s3 vdd gnd sum_gen
+.ends registered_cla4
+
+* Same interface and register placement as the Magic layout.
+.subckt CLA8_SIMD_Registered a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7
++ cin mode clk s0 s1 s2 s3 s4 s5 s6 s7 cout0 cout1 vdd gnd
+* Input bank: A, B, carry-in, and mode.
+Xff_a0 a0 aq0 clk vdd gnd ffposedge
+Xff_b0 b0 bq0 clk vdd gnd ffposedge
+Xff_a1 a1 aq1 clk vdd gnd ffposedge
+Xff_b1 b1 bq1 clk vdd gnd ffposedge
+Xff_a2 a2 aq2 clk vdd gnd ffposedge
+Xff_b2 b2 bq2 clk vdd gnd ffposedge
+Xff_a3 a3 aq3 clk vdd gnd ffposedge
+Xff_b3 b3 bq3 clk vdd gnd ffposedge
+Xff_a4 a4 aq4 clk vdd gnd ffposedge
+Xff_b4 b4 bq4 clk vdd gnd ffposedge
+Xff_a5 a5 aq5 clk vdd gnd ffposedge
+Xff_b5 b5 bq5 clk vdd gnd ffposedge
+Xff_a6 a6 aq6 clk vdd gnd ffposedge
+Xff_b6 b6 bq6 clk vdd gnd ffposedge
+Xff_a7 a7 aq7 clk vdd gnd ffposedge
+Xff_b7 b7 bq7 clk vdd gnd ffposedge
+Xff_cin cin cin_q clk vdd gnd ffposedge
+Xff_mode mode mode_q clk vdd gnd ffposedge
+
+* Two 4-bit lanes. The carry gate is the Part 1 inverter and AND2.
+Xlower aq0 aq1 aq2 aq3 bq0 bq1 bq2 bq3 cin_q sd0 sd1 sd2 sd3 carry_low vdd gnd registered_cla4
+Xmode_inv mode_n mode_q vdd gnd inv
+Xcarry_gate carry_low mode_n carry_high_in vdd gnd and2
+Xupper aq4 aq5 aq6 aq7 bq4 bq5 bq6 bq7 carry_high_in sd4 sd5 sd6 sd7 carry_high vdd gnd registered_cla4
+
+* Output bank: eight sum bits and the two lane carries.
+Xff_s0 sd0 s0 clk vdd gnd ffposedge
+Xff_s1 sd1 s1 clk vdd gnd ffposedge
+Xff_s2 sd2 s2 clk vdd gnd ffposedge
+Xff_s3 sd3 s3 clk vdd gnd ffposedge
+Xff_s4 sd4 s4 clk vdd gnd ffposedge
+Xff_s5 sd5 s5 clk vdd gnd ffposedge
+Xff_s6 sd6 s6 clk vdd gnd ffposedge
+Xff_s7 sd7 s7 clk vdd gnd ffposedge
+Xff_cout0 carry_low cout0 clk vdd gnd ffposedge
+Xff_cout1 carry_high cout1 clk vdd gnd ffposedge
+.ends CLA8_SIMD_Registered
+
+Vdd vdd 0 1.8
+Vclk clk 0 PULSE(0 1.8 0.975n 50p 50p 4.95n 10n)
+* A=0xFF. B changes from 0x00 to 0x10 at 26 ns.
+Va0 a0 0 1.8
+Vb0 b0 0 0
+Va1 a1 0 1.8
+Vb1 b1 0 0
+Va2 a2 0 1.8
+Vb2 b2 0 0
+Va3 a3 0 1.8
+Vb3 b3 0 0
+Va4 a4 0 1.8
+Vb4 b4 0 PWL(0 0 26n 0 26.1n 1.8)
+Va5 a5 0 1.8
+Vb5 b5 0 0
+Va6 a6 0 1.8
+Vb6 b6 0 0
+Va7 a7 0 1.8
+Vb7 b7 0 0
+Vcin cin 0 PWL(0 0 6n 0 6.1n 1.8 36n 1.8 36.1n 0)
+Vmode mode 0 PWL(0 0 16n 0 16.1n 1.8)
+
+Xdut a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7
++ cin mode clk s0 s1 s2 s3 s4 s5 s6 s7 cout0 cout1 vdd 0 CLA8_SIMD_Registered
+Xload0 load0 s0 vdd 0 inv
+Xload1 load1 s1 vdd 0 inv
+Xload2 load2 s2 vdd 0 inv
+Xload3 load3 s3 vdd 0 inv
+Xload4 load4 s4 vdd 0 inv
+Xload5 load5 s5 vdd 0 inv
+Xload6 load6 s6 vdd 0 inv
+Xload7 load7 s7 vdd 0 inv
+
+.tran 10p 53n
+.control
+run
+set curplottitle=Prapti_shah-2025112010-Part2-SIMD-Registered-Schematic
+* Read the sum as an unsigned byte and keep the two carries separate.
+let sum_word = 1*(v(s0) gt 0.9) + 2*(v(s1) gt 0.9) + 4*(v(s2) gt 0.9) + 8*(v(s3) gt 0.9) + 16*(v(s4) gt 0.9) + 32*(v(s5) gt 0.9) + 64*(v(s6) gt 0.9) + 128*(v(s7) gt 0.9)
+let lower_carry = v(cout0) gt 0.9
+let upper_carry = v(cout1) gt 0.9
+* Input capture at 1, 11, 21, 31, 41 ns. Output capture one clock later.
+compose expected_sum values 255 0 240 0 15
+compose expected_lower values 0 1 1 1 0
+compose expected_upper values 0 1 0 1 1
+
+let index = 0
+let errors = 0
+while index < 5
+  let sample = 12n + index*10n
+  let sum_expected = expected_sum[index]
+  let lower_expected = expected_lower[index]
+  let upper_expected = expected_upper[index]
+  meas tran result_sum find sum_word at=$&sample
+  meas tran result_lower find lower_carry at=$&sample
+  meas tran result_upper find upper_carry at=$&sample
+  if (abs(result_sum - sum_expected) gt 0.1) or (abs(result_lower - lower_expected) gt 0.1) or (abs(result_upper - upper_expected) gt 0.1)
+    echo FAIL registered output at time $&sample
+    print sum_expected lower_expected upper_expected
+    let errors = errors + 1
+  end
+  let index = index + 1
+end
+if errors > 0
+  quit 1
+end
+echo PASS all five registered SIMD vectors
+* In interactive ngspice, plot v(clk) v(cin)+2 v(mode)+4 v(s7)+6 v(cout0)+8 v(cout1)+10
+.endc
+.end

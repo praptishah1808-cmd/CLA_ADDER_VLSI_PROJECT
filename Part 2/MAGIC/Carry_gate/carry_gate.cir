@@ -1,0 +1,33 @@
+* Post-Layout Carry-Gating Cell Simulation (Part II)
+.include TSMC_180nm.txt
+.option scale=90n
+
+* --- Magic Extraction Code Start ---
+M1000 cin1 a_43_n1# gnd Gnd CMOSN w=10 l=2 ad=50p pd=30u as=50p ps=30u
+M1001 vdd cout0 a_43_n1# vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=30u
+M1002 cin1 a_43_n1# vdd vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=50u
+M1003 a_5_n28# simd_mode gnd Gnd CMOSN w=10 l=2 ad=50p pd=30u as=50p ps=30u
+M1004 a_43_n46# a_5_n28# gnd Gnd CMOSN w=20 l=2 ad=100p pd=30u as=100p ps=50u
+M1005 a_43_n1# cout0 a_43_n46# Gnd CMOSN w=20 l=2 ad=100p pd=50u as=100p ps=30u
+M1006 a_5_n28# simd_mode vdd vdd CMOSP w=20 l=2 ad=100p pd=50u as=100p ps=50u
+M1007 a_43_n1# a_5_n28# vdd vdd CMOSP w=20 l=2 ad=100p pd=30u as=100p ps=50u
+C7 vdd 0 4.19388f
+* --- Magic Extraction Code End ---
+
+* Supply Voltage (1.8V)
+Vdd vdd 0 1.8V
+
+* Input Voltage Sources
+* When simd_mode = 0 (8-bit mode), cin1 follows cout0
+* When simd_mode = 1 (Dual 4-bit mode), cin1 is forced to 0
+Vcout0 cout0 0 PULSE(0 1.8 0 100p 100p 10n 20n)
+Vsimd simd_mode 0 PULSE(0 1.8 0 100p 100p 20n 40n)
+
+* Simulation Commands
+.tran 0.1n 100n
+.control
+run
+set curplottitle= Prapti_shah-2025112010-p2-carry_gate-post-layout
+plot v(simd_mode) v(cout0)+2 v(cin1)+4
+.endc
+.end

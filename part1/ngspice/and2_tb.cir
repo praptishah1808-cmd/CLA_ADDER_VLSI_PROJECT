@@ -1,0 +1,25 @@
+* 2-Input AND Gate Testbench
+.include "TSMC_180nm.txt"
+.include "and2.cir"
+
+.param LAMBDA = 0.09u
+Vdd vdd gnd 1.8V
+
+* Generate all 4 input combinations (00, 01, 10, 11) by doubling the period of B
+* PULSE(V1 V2 Tdelay Trise Tfall Ton Tperiod)
+VinA a gnd PULSE(0 1.8 0 0.1n 0.1n 5n 10n)
+VinB b gnd PULSE(0 1.8 0 0.1n 0.1n 10n 20n)
+
+X1 a b out vdd gnd and2
+
+.tran 0.1n 30n
+
+.control
+run
+set curplottitle= Prapti_Shah-2025112010-p1_q3_and2
+set hcopydevtype=svg
+set color0=white
+set color1=black
+plot v(a) v(b)+2 v(out)+4
+.endc
+.end

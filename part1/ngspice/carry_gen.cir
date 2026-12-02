@@ -1,0 +1,22 @@
+* carry_gen: pre-layout netlist (same gates/sizing as subckts.cir)
+* ports: p0 p1 p2 p3 g0 g1 g2 g3 c0 c1 c2 c3 c4 vdd gnd
+.subckt carry_gen p0 p1 p2 p3 g0 g1 g2 g3 c0 c1 c2 c3 c4 vdd gnd
+* c1 = g0 + p0.c0
+x1  p0 c0 p0c0 vdd gnd and2
+x2  g0 p0c0 c1 vdd gnd or2
+* c2 = g1 + p1.g0 + p1.p0.c0
+x3  p0 p1 c0 p1p0c0 vdd gnd and3
+x4  p1 g0 p1g0 vdd gnd and2
+x5  g1 p1g0 p1p0c0 c2 vdd gnd or3
+* c3 = g2 + p2.g1 + p2.p1.g0 + p2.p1.p0.c0
+x6  p2 g1 p2g1 vdd gnd and2
+x7  p2 p1 g0 p2p1g0 vdd gnd and3
+x8  p0 p1 p2 c0 p2p1p0c0 vdd gnd and4
+x9  g2 p2g1 p2p1g0 p2p1p0c0 c3 vdd gnd or4
+* c4 = g3 + p3.g2 + p3.p2.g1 + p3.p2.p1.g0 + p3.p2.p1.p0.c0
+x10 p3 g2 p3g2 vdd gnd and2
+x11 p3 p2 g1 p3p2g1 vdd gnd and3
+x12 p3 p2 p1 g0 p3p2p1g0 vdd gnd and4
+x13 p3 p2 p1 p0 c0 p3p2p1p0c0 vdd gnd and5
+x14 g3 p3g2 p3p2g1 p3p2p1g0 p3p2p1p0c0 c4 vdd gnd or5
+.ends carry_gen

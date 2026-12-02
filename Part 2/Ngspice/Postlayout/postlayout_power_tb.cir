@@ -1,0 +1,86 @@
+Part II - Extracted baseline and SIMD average power
+.include "extracted_cells.inc"
+
+* Trial value. Set Tclk=1/fmax for the final comparison.
+.param Tclk=5n
+.param Tstart='2*Tclk' Tstop='12*Tclk'
+.csparam period_sec={Tclk}
+.csparam start_sec={Tstart}
+.csparam stop_sec={Tstop}
+
+* Measure only adder supply power. The matched inverter loads have their own rail.
+Vdirect vdd_direct 0 1.8
+Vwide vdd_wide 0 1.8
+Vdual vdd_dual 0 1.8
+Vload vload 0 1.8
+Vmode mode_high 0 1.8
+Vcin cin0 0 PULSE(0 1.8 0 50p 50p 'Tclk/2 - 50p' 'Tclk')
+Va0 a0 0 1.8
+Va1 a1 0 1.8
+Va2 a2 0 1.8
+Va3 a3 0 1.8
+Va4 a4 0 1.8
+Va5 a5 0 1.8
+Va6 a6 0 1.8
+Va7 a7 0 1.8
+Vb0 b0 0 0
+Vb1 b1 0 0
+Vb2 b2 0 0
+Vb3 b3 0 0
+Vb4 b4 0 0
+Vb5 b5 0 0
+Vb6 b6 0 0
+Vb7 b7 0 0
+
+Xd a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin0
++ ds0 ds1 ds2 ds3 ds4 ds5 ds6 ds7 dc0 dc1 vdd_direct 0 baseline_adder_pex
+Xd_loads ds0 ds1 ds2 ds3 ds4 ds5 ds6 ds7 vload 0 postlayout_sum_loads
+
+Xw a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin0 0
++ ws0 ws1 ws2 ws3 ws4 ws5 ws6 ws7 wc0 wc1 vdd_wide 0 simd_adder_pex
+Xw_loads ws0 ws1 ws2 ws3 ws4 ws5 ws6 ws7 vload 0 postlayout_sum_loads
+
+Xl a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin0 mode_high
++ ls0 ls1 ls2 ls3 ls4 ls5 ls6 ls7 lc0 lc1 vdd_dual 0 simd_adder_pex
+Xl_loads ls0 ls1 ls2 ls3 ls4 ls5 ls6 ls7 vload 0 postlayout_sum_loads
+.control
+tran 5p $&stop_sec
+set curplottitle=Prapti_shah-2025112010-P2-Extracted-SIMD-Power
+let freq_hz = 1/period_sec
+let p_direct = -v(vdd_direct)*i(vdirect)
+meas tran avg_direct avg p_direct from=$&start_sec to=$&stop_sec
+let p_wide = -v(vdd_wide)*i(vwide)
+meas tran avg_wide avg p_wide from=$&start_sec to=$&stop_sec
+let p_dual = -v(vdd_dual)*i(vdual)
+meas tran avg_dual avg p_dual from=$&start_sec to=$&stop_sec
+let power_penalty_pct = 100*(avg_wide-avg_direct)/avg_direct
+print freq_hz avg_direct avg_wide avg_dual power_penalty_pct
+
+* Sample every high and low phase in the ten measured cycles.
+let d_word = 1*(v(ds0) gt 0.9) + 2*(v(ds1) gt 0.9) + 4*(v(ds2) gt 0.9) + 8*(v(ds3) gt 0.9) + 16*(v(ds4) gt 0.9) + 32*(v(ds5) gt 0.9) + 64*(v(ds6) gt 0.9) + 128*(v(ds7) gt 0.9)
+let w_word = 1*(v(ws0) gt 0.9) + 2*(v(ws1) gt 0.9) + 4*(v(ws2) gt 0.9) + 8*(v(ws3) gt 0.9) + 16*(v(ws4) gt 0.9) + 32*(v(ws5) gt 0.9) + 64*(v(ws6) gt 0.9) + 128*(v(ws7) gt 0.9)
+let l_word = 1*(v(ls0) gt 0.9) + 2*(v(ls1) gt 0.9) + 4*(v(ls2) gt 0.9) + 8*(v(ls3) gt 0.9) + 16*(v(ls4) gt 0.9) + 32*(v(ls5) gt 0.9) + 64*(v(ls6) gt 0.9) + 128*(v(ls7) gt 0.9)
+let cycle = 0
+let errors = 0
+while cycle < 10
+  let high_sample = start_sec + (cycle+0.45)*period_sec
+  let low_sample = start_sec + (cycle+0.95)*period_sec
+  meas tran direct_high find d_word at=$&high_sample
+  meas tran wide_high find w_word at=$&high_sample
+  meas tran dual_high find l_word at=$&high_sample
+  meas tran direct_low find d_word at=$&low_sample
+  meas tran wide_low find w_word at=$&low_sample
+  meas tran dual_low find l_word at=$&low_sample
+  if abs(direct_high)>0.1 or abs(wide_high)>0.1 or abs(dual_high-240)>0.1 or abs(direct_low-255)>0.1 or abs(wide_low-255)>0.1 or abs(dual_low-255)>0.1
+    echo FAIL power-cycle settling at period $&period_sec cycle $&cycle
+    let errors = errors + 1
+  end
+  let cycle = cycle + 1
+end
+if errors > 0
+  quit 1
+end
+echo PASS both sum values in all ten power cycles for all three DUTs
+plot p_direct p_wide p_dual
+.endc
+.end

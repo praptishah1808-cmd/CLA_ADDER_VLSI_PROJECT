@@ -1,0 +1,26 @@
+* 5-Input OR Gate Testbench
+.include "TSMC_180nm.txt"
+.include "or5.cir"
+
+.param LAMBDA = 0.09u
+Vdd vdd gnd 1.8V
+
+VinA a gnd PULSE(0 1.8 0 0.1n 0.1n 5n 10n)
+VinB b gnd PULSE(0 1.8 0 0.1n 0.1n 10n 20n)
+VinC c gnd PULSE(0 1.8 0 0.1n 0.1n 20n 40n)
+VinD d gnd PULSE(0 1.8 0 0.1n 0.1n 40n 80n)
+VinE e gnd PULSE(0 1.8 0 0.1n 0.1n 80n 160n)
+
+X1 a b c d e out vdd gnd or5
+
+.tran 0.1n 170n
+
+.control
+run
+set curplottitle=Prapti_Shah_2025112010-p1_q3_or5
+set hcopydevtype=svg
+set color0=white
+set color1=black
+plot v(a) v(b)+2 v(c)+4 v(d)+6 v(e)+8 v(out)+10
+.endc
+.end
